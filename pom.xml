@@ -13,6 +13,7 @@
         <module>open-interface</module>
         <module>sealed-interface</module>
         <module>sealed-hierarchies</module>
+        <module>sealed-openapi</module>
     </modules>
 
     <properties>

@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: Contact API
+  version: 1.0.0
+paths:
+  /contacts:
+    post:
+      operationId: addContact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contact'
+      responses:
+        '204':
+          description: Contact accepted
+components:
+  schemas:
+    Contact:
+      oneOf:
+        - $ref: '#/components/schemas/Email'
+        - $ref: '#/components/schemas/Phone'
+        - $ref: '#/components/schemas/PostalAddress'
+    Email:
+      type: object
+      additionalProperties: false
+      required:
+        - address
+      properties:
+        address:
+          type: string
+          pattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    Phone:
+      type: object
+      additionalProperties: false
+      required:
+        - number
+      properties:
+        number:
+          type: string
+          pattern: '^\+[1-9]\d{7,14}$'
+    PostalAddress:
+      type: object
+      additionalProperties: false
+      required:
+        - line1
+        - city
+        - country
+      properties:
+        line1:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
