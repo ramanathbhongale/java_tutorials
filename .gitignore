@@ -41,4 +41,5 @@ build/
 .DS_Store
 
 ### Video build ###
-video_build/
+video_build/out-broken2/
+target/
