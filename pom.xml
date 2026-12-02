@@ -14,6 +14,7 @@
         <module>sealed-interface</module>
         <module>sealed-hierarchies</module>
         <module>sealed-openapi</module>
+        <module>sealed-why</module>
     </modules>
 
     <properties>
