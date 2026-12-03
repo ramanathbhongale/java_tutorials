@@ -15,6 +15,7 @@
         <module>sealed-hierarchies</module>
         <module>sealed-openapi</module>
         <module>sealed-why</module>
+        <module>platform-thread-limits</module>
     </modules>
 
     <properties>
