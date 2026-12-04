@@ -17,6 +17,7 @@
         <module>sealed-why</module>
         <module>platform-thread-limits</module>
         <module>virtual-threads</module>
+        <module>event-driven-vt</module>
     </modules>
 
     <properties>
