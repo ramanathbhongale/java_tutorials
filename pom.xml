@@ -18,6 +18,7 @@
         <module>platform-thread-limits</module>
         <module>virtual-threads</module>
         <module>event-driven-vt</module>
+        <module>structured-scope</module>
     </modules>
 
     <properties>
