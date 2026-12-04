@@ -21,6 +21,8 @@
         <module>structured-scope</module>
         <module>virtual-thread-deadlock</module>
         <module>virtual-thread-practices</module>
+        <module>threadlocal-leak</module>
+        <module>scoped-values</module>
     </modules>
 
     <properties>
