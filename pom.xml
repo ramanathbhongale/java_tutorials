@@ -20,6 +20,7 @@
         <module>event-driven-vt</module>
         <module>structured-scope</module>
         <module>virtual-thread-deadlock</module>
+        <module>virtual-thread-practices</module>
     </modules>
 
     <properties>
