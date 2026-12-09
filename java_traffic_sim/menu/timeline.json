@@ -1,0 +1,40 @@
+{
+ "total": 54.544,
+ "items": [
+  {
+   "kind": "card",
+   "image": "cards/001_title.png",
+   "clip": null,
+   "start": 0.0,
+   "duration": 17.582
+  },
+  {
+   "kind": "card",
+   "image": "cards/002_bullets.png",
+   "clip": null,
+   "start": 17.582,
+   "duration": 26.1
+  },
+  {
+   "kind": "card",
+   "image": "cards/003_outro.png",
+   "clip": null,
+   "start": 43.682,
+   "duration": 10.862
+  }
+ ],
+ "events": [
+  {
+   "file": "s01.mp3",
+   "at": 0.35
+  },
+  {
+   "file": "s02.mp3",
+   "at": 17.932
+  },
+  {
+   "file": "s03.mp3",
+   "at": 44.032
+  }
+ ]
+}

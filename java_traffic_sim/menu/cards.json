@@ -1,0 +1,14 @@
+[
+ {
+  "kind": "title",
+  "image": "cards/001_title.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/002_bullets.png"
+ },
+ {
+  "kind": "outro",
+  "image": "cards/003_outro.png"
+ }
+]

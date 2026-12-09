@@ -1,0 +1,15 @@
+Six episodes, one Java engine, no frameworks. This is the menu: pick a path, or open the playlist for the full order.
+
+Where to start
+- New here: episode 1, the state machine
+- Care about fairness: episode 4, walkers in the formula
+- Care about coordination: episode 5, three junctions and the offset
+- Want the learned policy: episode 6, the table and the demand it never saw
+
+Every episode runs about eight minutes and stands alone. Java 21, twenty JUnit tests, all the code public.
+
+Playlist: https://www.youtube.com/playlist?list=PLAYLIST_ID
+
+Code for the series: https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
+
+#java #trafficlights #simulation #algorithms #javainterview

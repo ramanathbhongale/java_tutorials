@@ -17,6 +17,11 @@ Saved 2026-12-10, Australia/Sydney. The traffic series is finished and scheduled
 
 All have thumbnails, chaptered descriptions and English captions.
 
+Menu video hMzYWjBqOTw is public, first in playlist PLbbv5GEqcjws
+(https://www.youtube.com/playlist?list=PLbbv5GEqcjws). Episodes 1-6 follow it in
+order. End-screen specs are in ENDSCREENS.md; the API cannot set them, so they
+are a Studio task.
+
 ## Shorts
 
 80 uploaded, last slot 2027-02-25. Nothing pending.
@@ -25,6 +30,12 @@ All have thumbnails, chaptered descriptions and English captions.
 
 https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
 20 tests pass. Junction, clock, reading, fair policy, corridor, learned table.
+
+## Manual Studio task: end screens
+
+Apply the six per-video specs in ENDSCREENS.md (four tiles on the menu, next /
+back / playlist on each episode). Do the menu video after 2026-12-18 so all four
+tiles resolve.
 
 ## Next task: the 30-minute interview set (ROADMAP row 8)
 
