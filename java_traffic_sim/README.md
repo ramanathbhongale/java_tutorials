@@ -16,6 +16,8 @@ mvn -q test
 mvn -q compile
 java -cp target/classes io.learning.traffic.Main adaptive -s 60
 java -cp target/classes io.learning.traffic.Main fixed -s 60
+java -cp target/classes io.learning.traffic.Main fair -s 60
+java -cp target/classes io.learning.traffic.Main fair -s 1800 --walker-weight 2 --seed 7
 ```
 
 - `-s <seconds>` sets the simulated length, default 60.
@@ -50,10 +52,11 @@ the clip runs at real time.
 
 ## Status
 
-Engine, tests and renderer are complete, with two clocks, a replay digest and
-detector readings. Episode 1 is published as `tjTgck-UfmA`, episode 2 as
-`QDgzsFus_38`, and episode 3 is built:
-`episode03/out/episode03.mp4`, 8:17, 16 segments, 40 s split-screen clip.
+Engine, tests and renderer are complete, with two clocks, a replay digest,
+detector readings and three policies. Episode 1 is published as `tjTgck-UfmA`,
+episode 2 as `QDgzsFus_38`, episode 3 as `x7ocDEifO20`, and episode 4 is built:
+`episode04/out/episode04.mp4`, 8:39, 15 segments, five-seed fairness chart and
+split-screen clip.
 
 See `PLAN.md` for the six-episode outline and the measured fixed-versus-adaptive
 comparison, and the per-episode READMEs for the build order.

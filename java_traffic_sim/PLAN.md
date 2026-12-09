@@ -98,6 +98,21 @@ Measured: 1800 simulated seconds in 0.21 s, same digest as the sleeping run.
 Built. episode03/out/episode03.mp4, 8:17, 16 segments, 1385 words.
 Measured: p95 50.1 to 47.2 s, worst 93.2 to 77.8 s, walkers 49.8 to 206.8 s.
 
+## Episode 4 deliverable
+
+- Script: walkers were in the reading and never in the formula, so the policy
+  optimised them away. The fix is one formula and one exchange rate.
+- Cards: the scoreboard, the fair split, the headway derivation, the five-seed
+  frontier chart, the sweep table, the three pinned tests, the cost table.
+- Demo clip: 40 s split screen, adaptive left, fair right, same seed.
+- Takeaway: a metric is a promise about who matters, and the weight is a
+  measurement, not a truth.
+
+Built. episode04/out/episode04.mp4, 8:39, 15 segments, 1411 words.
+Measured, seed 42: walkers 206.8 to 37.4 s, p95 47.2 to 48.1 s, throughput
+1444 to 1446. Five seeds: fair 1.0 gives p95 48.3 against adaptive 48.7 and
+walker wait 36.3 against 196.0.
+
 ## Deliberate simplifications
 
 - `ponytail:` the policy reads the reading once, at phase start, not during the

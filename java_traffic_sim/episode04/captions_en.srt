@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:24,206
+Episode four. Last time we gave the policy a detector reading and learned an uncomfortable number: walkers went from forty nine seconds of average wait to two hundred and six. Nothing crashed. Every test passed. The policy did exactly what we asked, which is the problem. Today we put walkers in the formula, then measure what vehicle traffic pays for it.
+
+2
+00:00:24,206 --> 00:00:52,970
+Here is the scoreboard from the last episode, seed forty two. Adaptive control cut the vehicle ninety fifth percentile by three seconds and the worst wait by fifteen, which is a real gain. It also cut the number of walkers served and quadrupled the average walker wait, from forty nine point eight seconds to two hundred and six point eight. No exception was thrown, because there was nothing to throw. The code is correct and the outcome is indefensible.
+
+3
+00:00:52,970 --> 00:01:24,014
+The reading already carried a walker count. We added that field and then never used it, which is the most common way a fairness bug enters a system: the data is there, the formula is somewhere else, and nobody owns the gap. The green split sums vehicle demand. Anything not in that sum is not in the objective, and anything not in the objective is invisible to the optimiser, however visible it is on the pavement. That is not a Java problem, it is a specification problem wearing a Java costume.
+
+4
+00:01:24,014 --> 00:01:53,522
+The fair policy is the adaptive policy with walkers converted into vehicle equivalents and added to both sides of the fraction. Walkers count in the denominator, so the pool is shared with them, and they count in the numerator of their own phase, so a long pedestrian queue earns a long green. Vehicle phases still get their share of the vehicle demand. One formula, five lines, no special cases, and the clamps from episode three still hold the junction together.
+
+5
+00:01:53,522 --> 00:02:25,478
+To put a walker in a vehicle queue you need an exchange rate, and the engine already tells you one. A walker crosses the kerb every one point two seconds, a through vehicle every one point eight, so one walker occupies about one point five vehicle slots of green time. Notice this is not a moral weight, it is a headway ratio, and it is derived from two constants we already wrote down. That gives us a defensible starting value and, more importantly, something to measure against instead of argue about.
+
+6
+00:02:25,478 --> 00:03:05,666
+So we swept the weight from half a vehicle to three, five seeds per point, eighteen hundred seconds each. The left panel is what walkers stop paying: two hundred seconds at zero weight, seventy nine at half, thirty six at one, and it flattens out in the twenties no matter how hard you push. The right panel is what vehicles start paying: the vehicle ninety fifth percentile climbs from forty seven to sixty as the weight grows, crossing the adaptive line around weight one. The shape is the whole story. Walker benefit is steep at first and saturates. Vehicle cost is flat at first and then accelerates.
+
+7
+00:03:05,666 --> 00:03:53,486
+The numbers behind the chart, averaged over five seeds. Adaptive holds walkers at a hundred and ninety six seconds. A weight of one drops that to thirty six, and lands the vehicle ninety fifth percentile at forty eight point three, which is a tenth of a second better than adaptive. Read that again: a weight of one is not a trade-off, it is close to a free improvement on every figure in the row. At half a vehicle it is even better for cars, forty seven and ninety five point seven worst case, but walkers still wait seventy nine seconds. Weight three buys another fifteen seconds for walkers and costs vehicles twelve on the tail. Between one and three the curve is genuinely a choice, and that choice belongs to a human, not to a default in a record.
+
+8
+00:03:53,486 --> 00:04:30,050
+A word on method, because this is where simulation work usually gets sloppy. The engine is deterministic, so a single seed is perfectly reproducible, and that makes it tempting to run seed forty two and quote the result. Our own single-seed sweep was not monotonic: weight two looked worse than weight one point five on maximum wait, purely because a different queue formed at a different moment. Five seeds smoothed the curve and made the ordering stable. Determinism buys reproducibility, not representativeness. Those are different claims and only one of them is a test.
+
+9
+00:04:30,050 --> 00:05:06,110
+The result is pinned three ways. Walker average wait must stay below a quarter of the adaptive value, so the starvation cannot come back. The vehicle ninety fifth percentile must stay under sixty five seconds, so a future tweak cannot quietly ruin cars while the walker test still passes. And the run's digest is pinned, so any change in behaviour shows up as a broken literal, not as a number that drifted by one percent in a slide. Two thresholds and a fingerprint. That is enough to keep this honest without turning the suite into a benchmark harness.
+
+10
+00:05:06,110 --> 00:05:43,106
+At seed forty two, the run we use for every card, the fair policy serves two more vehicles than adaptive, moves the ninety fifth percentile from forty seven point two to forty eight point one, and the worst wait from seventy seven point eight to eighty seven point eight. One vehicle in twenty waits a second longer. Walkers wait thirty seven seconds instead of two hundred and six. If you are looking for a free lunch, this is not quite it, but it is close enough that the burden of proof has moved. The policy that ignores walkers is now the one that has to justify itself.
+
+11
+00:05:43,106 --> 00:06:23,106
+The clip is the same forty seconds recorded twice, from the same seed, adaptive on the left and fair on the right. Watch the walker phase. Adaptive gives it six seconds, fixed and short, so walkers queue while vehicles keep earning green. Fair lets the pedestrian phase grow with the queue at the kerb, so the crossing clears and the next vehicle phase starts with an emptier approach. Forty seconds is too short for the tail difference to show, which is why we measured for thirty minutes.
+
+12
+00:06:23,106 --> 00:06:57,846
+Four decisions. Walkers count in the objective, because a metric that omits them is a policy that ignores them. The exchange rate is a constructor parameter, so a junction with a different walker headway can be tuned without editing a formula. The operating point came from a sweep over five seeds, not from the most elegant derivation. And three tests hold the result: walkers cannot starve, vehicles cannot blow up, and the digest cannot move silently. Notice that the weight is a knob, not a truth, and the episode says so out loud.
+
+13
+00:06:57,846 --> 00:07:38,154
+Before the closing section, four things this episode does not claim. The weight is not a moral value; it is a headway ratio that we tuned, and a city would set it by policy, not by arithmetic. This is not a global optimum, it is one better point on one junction. The demand is synthetic, generated from arrival rates we chose, so the absolute waits mean nothing outside this model, only the comparison does. And a fair share of green is not the same as a short wait, because a phase can be given time and still hand it to a queue that cannot clear. Those distinctions are the difference between a demo and an engineering claim.
+
+14
+00:07:38,154 --> 00:08:12,390
+Honest limits. All four crossings share one weight, so a busy crossing and an empty one are treated alike. There is no walk button, which in a real junction is a demand signal and also a source of fraud. There is no countdown and no clearance interval, so a walker who starts late is simply not modelled. And walkers exist only as a count at the kerb, not as bodies in the road. One junction, still. Episode five changes that and finds a new class of problem: two lights that are each fair can still be unfair together.
+
+15
+00:08:12,390 --> 00:08:39,068
+Next time we build a corridor of three junctions and discover that local fairness does not compose. Two intersections can each run a perfect policy and still produce a wave of stopped traffic between them, because the offset between their cycles decides whether a platoon survives. That is coordination, and it is where the series stops being about one object and starts being about a system. See you there.

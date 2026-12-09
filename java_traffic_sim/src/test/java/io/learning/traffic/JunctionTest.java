@@ -160,6 +160,34 @@ class JunctionTest {
     }
 
     @Test
+    @DisplayName("fair policy counts walkers as demand")
+    void fairPolicySeesWalkers() {
+        FairPolicy policy = new FairPolicy();
+        Reading crowd = new Reading(Phase.SCATTER, 0, 10, 12, 0);
+        assertTrue(policy.greenFor(crowd) > 4, "walkers must earn more than the floor");
+        Reading empty = new Reading(Phase.SCATTER, 0, 10, 0, 0);
+        assertEquals(4, policy.greenFor(empty), 1e-9);
+        Reading busy = new Reading(Phase.NS_STRAIGHT, 20, 20, 12, 0);
+        assertTrue(policy.greenFor(busy) < 18, "walkers take a share of the pool");
+    }
+
+    @Test
+    @DisplayName("walkers stop starving under the fair policy")
+    void fairPolicyFixesPedestrians() {
+        Simulator adaptive = new Simulator(42, new AdaptivePolicy());
+        Simulator fair = new Simulator(42, new FairPolicy());
+        adaptive.run(1800);
+        fair.run(1800);
+        assertTrue(fair.metrics().averagePedestrianWait()
+                        < adaptive.metrics().averagePedestrianWait() / 4,
+                "fair " + fair.metrics().averagePedestrianWait()
+                        + " vs adaptive " + adaptive.metrics().averagePedestrianWait());
+        assertTrue(fair.metrics().p95VehicleWait() < 65,
+                "vehicle tail " + fair.metrics().p95VehicleWait());
+        assertEquals(0x22dcde5db73498ddL, fair.digest());
+    }
+
+    @Test
     @DisplayName("the detector refactor did not move behaviour")
     void digestUnchangedByRefactor() {
         Simulator adaptive = new Simulator(42, new AdaptivePolicy());

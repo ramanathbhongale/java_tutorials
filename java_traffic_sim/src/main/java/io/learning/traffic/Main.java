@@ -21,14 +21,28 @@ public final class Main {
         String which = args.length > 0 && !args[0].startsWith("-")
                 ? args[0].toLowerCase(Locale.ROOT)
                 : "adaptive";
-        Policy policy = which.startsWith("fixed")
-                ? new FixedPolicy()
-                : new AdaptivePolicy();
+        Policy policy = switch (which) {
+            case "fixed", "fixedpolicy" -> new FixedPolicy();
+            case "fair", "fairpolicy" -> new FairPolicy();
+            default -> new AdaptivePolicy();
+        };
 
         double seconds = SECONDS;
+        String csvPath = null;
+        long seed = 42;
         for (int i = 0; i < args.length - 1; i++) {
             if (args[i].equals("-s")) {
                 seconds = Double.parseDouble(args[i + 1]);
+            }
+            if (args[i].equals("--csv")) {
+                csvPath = args[i + 1];
+            }
+            if (args[i].equals("--seed")) {
+                seed = Long.parseLong(args[i + 1]);
+            }
+            if (args[i].equals("--walker-weight")) {
+                policy = new FairPolicy(26, 4, 18,
+                        Double.parseDouble(args[i + 1]));
             }
         }
         boolean withFrames = !Arrays.asList(args).contains("noframes");
@@ -36,7 +50,7 @@ public final class Main {
                 ? Clock.real()
                 : Clock.virtual();
 
-        Simulator simulator = new Simulator(clock, 42, policy);
+        Simulator simulator = new Simulator(clock, seed, policy);
         RoadView view = new RoadView();
 
         Path frames = Path.of("out", "frames-" + policy.name());
@@ -46,12 +60,27 @@ public final class Main {
 
         long wallStart = System.nanoTime();
         int frame = 0;
-        for (double end = seconds; simulator.now() < end; ) {
-            simulator.step();
-            frame++;
-            if (withFrames) {
-                view.save(simulator, frames.resolve(
-                        String.format(Locale.ROOT, "f%05d.png", frame)));
+        try (var csv = csvPath == null ? null
+                : Files.newBufferedWriter(Path.of(csvPath))) {
+            if (csv != null) {
+                csv.write("t,phase,walkers,total,served\n");
+            }
+            for (double end = seconds; simulator.now() < end; ) {
+                simulator.step();
+                frame++;
+                if (withFrames) {
+                    view.save(simulator, frames.resolve(
+                            String.format(Locale.ROOT, "f%05d.png", frame)));
+                }
+                if (csv != null) {
+                    csv.write(String.format(Locale.ROOT,
+                            "%.2f,%d,%d,%d,%d%n",
+                            simulator.now(),
+                            Phase.CYCLE.indexOf(simulator.phase()),
+                            simulator.pedestriansWaiting(),
+                            simulator.totalWaiting(),
+                            simulator.metrics().vehiclesServed()));
+                }
             }
         }
         double wallSeconds = (System.nanoTime() - wallStart) / 1e9;

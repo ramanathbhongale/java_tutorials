@@ -1,0 +1,34 @@
+Adaptive control gave vehicles a better tail and multiplied the walker wait by four. This episode puts pedestrians into the formula, then measures what vehicles pay: walkers 206.8 s to 37.4 s, p95 47.2 s to 48.1 s, throughput unchanged.
+
+Part 4 of 6. Java 21, no frameworks, sixteen JUnit tests.
+
+In this episode:
+- why a metric that leaves walkers out is a policy that ignores them
+- the fair split: walkers as weighted vehicle demand, one formula
+- where the 1.5 weight comes from: a 1.8 s / 1.2 s headway ratio
+- a five-seed sweep from weight 0.5 to 3.0, and the frontier it draws
+- why weight 1.0 is close to free, and why 3.0 is a choice for humans
+- three pinned tests: walkers, vehicle tail, and the run digest
+
+Chapters
+0:00 Pedestrians have no lobby
+0:24 What episode three left behind
+0:52 Why nothing smelled wrong
+1:24 The fix is two lines
+1:53 Where the weight comes from
+2:25 The fairness frontier
+3:05 Five seeds, thirty minutes each
+3:53 Why five seeds and not one
+4:30 The claim becomes a test
+5:06 What the fix actually cost
+5:43 Forty seconds, adaptive left, fair right
+6:23 Four decisions
+6:57 What we are not claiming
+7:38 What this model still ignores
+8:12 Next: three junctions in a row
+
+Episode 3 built the detector reading. Episode 5 builds a corridor of three junctions and finds that local fairness does not compose.
+
+Code for the series: https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
+
+#java #trafficlights #simulation #fairness #algorithms #javainterview
