@@ -13,11 +13,11 @@ public record FixedPolicy() implements Policy {
     }
 
     @Override
-    public double greenFor(Phase phase, int waitingHere, int waitingTotal) {
-        if (phase == Phase.SCATTER) {
+    public double greenFor(Reading reading) {
+        if (reading.phase() == Phase.SCATTER) {
             return SCATTER_GREEN;
         }
-        return isLeftPhase(phase) ? LEFT_GREEN : THROUGH_GREEN;
+        return isLeftPhase(reading.phase()) ? LEFT_GREEN : THROUGH_GREEN;
     }
 
     static boolean isLeftPhase(Phase phase) {

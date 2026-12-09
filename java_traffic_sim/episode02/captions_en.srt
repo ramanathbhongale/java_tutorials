@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:24,326
+Episode two. Last time we built the junction. Today we deal with the thing that quietly ruins simulations: time. Most first attempts put a thread sleep inside the loop, and that single line costs you thirty minutes per run, a different result every run, and no way to debug a failure that happened an hour ago. We fix all three with one small interface.
+
+2
+00:00:24,326 --> 00:01:04,418
+Here is the arithmetic that kills the naive loop. Our tick is fifty milliseconds, so thirty simulated minutes is thirty six thousand ticks. Sleep fifty milliseconds each time and the run takes thirty minutes of your life, plus scheduling overhead, which measurement puts at about fifteen percent. Worse than the wait is the drift: the operating system wakes you late, by a different amount each time, so phase boundaries land in different places and two runs of the same seed disagree. And when something goes wrong at minute twenty nine, you cannot replay minute twenty nine. You get to sit through the whole thing again and hope it happens.
+
+3
+00:01:04,418 --> 00:01:35,822
+The fix is an interface with two methods. The loop asks the clock what time it is, and it asks the clock to move forward. That is the entire contract. Notice what is missing: there is no set, no reset, no pointer to the outside world. A simulation can only move forward by the amount somebody asked for, and the clock is the only object that owns that number. Once time is behind an interface, the pacing decision becomes a constructor argument instead of a line buried in a loop.
+
+4
+00:01:35,822 --> 00:02:10,322
+The virtual clock is almost embarrassing. It holds one double and adds to it. No sleep, no timer, no thread pool. Advance is a single addition, so a tick costs nanoseconds and a thirty minute run finishes before you can blink. And because the value only changes by exactly the amount requested, the arithmetic is identical on every machine, every JVM, every time. That is what makes the next episode possible: we can afford to run thousands of experiments, because an experiment is nearly free.
+
+5
+00:02:10,322 --> 00:02:44,318
+The real clock exists for one reason: so you can watch. It adds the same amount to the same field, then sleeps, so the run unfolds at human speed. Look closely at the order of those two lines, because it is the whole design. Time is advanced first, from the number the caller asked for, and the sleep is only a pace. We never read the system clock back into the simulation. If we did, every late wake up would shift a phase boundary, and the same seed would stop meaning the same run. The sleep decorates the loop; it does not feed it.
+
+6
+00:02:44,318 --> 00:03:14,570
+Inside the simulator the change is three lines. Advance the clock, read the clock, and carry on with the work. The physics, the queues, the phases, none of that knows which clock it has. That is the point of putting the boundary here: the simulation asks for time, it never asks what time it is in the real world. Thirty six thousand ticks of a thirty minute run become thirty six thousand method calls, and the loop that used to be a meditation exercise now fits in a unit test.
+
+7
+00:03:14,570 --> 00:03:50,750
+Determinism is a claim, so we need evidence. After every tick we fold four numbers into a running hash: the time, the active phase, the count of vehicles served, and the total queue length. It is a multiply and an exclusive or, cheap enough to do thirty six thousand times. The result is a sixty four bit fingerprint of the whole run. Two runs that agree on the digest agreed on every tick in between, not just on the final average. And if they disagree, you know within one run that you have leaked state, instead of discovering it in a video comment three weeks later.
+
+8
+00:03:50,750 --> 00:04:26,594
+This little number earns its keep three times. First, it is a regression test that actually covers behaviour. Comparing served counts would still pass if every car moved one tick earlier. Comparing digests will not. Second, a bug report becomes two numbers: a seed and a length. Reproduce it locally, breakpoint the tick you care about, no waiting. Third, continuous integration can run a whole matrix of policies and seeds in seconds, so a change that helps one policy and hurts another shows up in the pull request instead of in production.
+
+9
+00:04:26,594 --> 00:05:06,542
+Here is the matrix from our own engine, seed forty two, thirty minutes simulated. The virtual fixed run takes about a fifth of a second and fingerprints as three b eight d two seven two three. The adaptive run fingerprints differently, because a different policy means different decisions. Now the important row: the real clock, the one that sleeps, takes thirty minutes and lands on exactly the same adaptive digest, e six two d zero three d nine. Pacing changed. Results did not. And change the seed and the digest changes, which is what tells us the traffic is actually random rather than decorative.
+
+10
+00:05:06,542 --> 00:05:37,994
+The claim becomes a test in five lines. One simulator is paced by real sleeps, one runs flat out. Same seed, same policy, one second simulated. Then we assert the digests are equal. That assertion is the difference between a design that works and a design that happens to work on your laptop. It also runs in about a second, so it stays in the suite. The whole suite is eleven tests and finishes in seconds, which means it gets run on every commit instead of being admired in a README.
+
+11
+00:05:37,994 --> 00:06:10,214
+The numbers, measured on this machine. Eighteen hundred simulated seconds finish in two tenths of a second, which is roughly eight thousand seven hundred times faster than real time. The sleeping version of the same run takes half an hour and overshoots by fifteen percent because of wake up latency. Both produce the same digest. That ratio is not a micro optimisation, it is the difference between one experiment per coffee and ten thousand experiments per commit. Every later episode depends on it.
+
+12
+00:06:10,214 --> 00:07:10,214
+This clip is the engine running with the real clock, so you are watching it at one times speed. Every lamp change and every car you see is the same code path we just measured, with one sleep between ticks. The only difference from the fast run is how long you are willing to sit there. That is the deal a virtual clock offers: real behaviour, without real waiting.
+
+13
+00:07:10,214 --> 00:07:39,434
+Three decisions carry this episode. Time belongs to an object, not to a loop, so the run cannot secretly depend on the wall clock. Pacing is chosen when the simulator is built, so tests get the fast clock and a demo gets the slow one. And replay is proven by a digest rather than promised in a comment. None of these are clever tricks. They are the ordinary shape of a system that wants to be tested, applied to time, which is the part everyone forgets.
+
+14
+00:07:39,434 --> 00:08:08,846
+Honest limits. We measure wake up jitter but we do not model it inside the simulation, so a real controller that reacts late is still out of scope. There are no sensors yet, which is the whole of episode three. There is one junction, so we cannot talk about coordination along a corridor until episode five. And demand is still a flat rate with no morning peak. Naming these now keeps us from claiming more than the code does, which is the habit this series is really about.
+
+15
+00:08:08,846 --> 00:08:27,964
+Next time we give the controller eyes. Detectors that report what is actually waiting, a green time that reacts to demand, and the first honest comparison between a fixed plan and an adaptive one. The clock we built today is what makes that comparison cheap enough to trust. See you there.

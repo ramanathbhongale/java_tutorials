@@ -1,0 +1,35 @@
+A traffic light that ignores traffic is a metronome. This episode gives the controller a detector reading and a green split by demand, then measures the gain: six percent off the p95 wait, seventeen percent off the worst wait, same throughput. It also measures what the split broke.
+
+Part 3 of 6. Java 21, no frameworks, fourteen JUnit tests.
+
+In this episode:
+- what an inductive loop actually reports, and what it does not
+- a Reading record, validated where the data enters
+- the demand split: 26 s pool, 4 s floor, 18 s ceiling
+- a 30-minute fixed vs adaptive comparison on the same demand
+- walkers: invisible to the formula, four times the wait
+- a pinned digest test, so the refactor is proven, not trusted
+
+Chapters
+0:00 Sensors: split the green by demand
+0:21 A detector is a number, not a camera
+0:51 The old signature was three loose ints
+1:20 One reading, with a name
+1:51 Why a total is not enough
+2:19 The reading validates itself
+2:49 Who builds the reading
+3:19 The split, in four lines
+3:53 Same demand, two policies, thirty minutes
+4:30 The number the policy never saw
+5:04 Averages hide the cars that matter
+5:42 A refactor you can prove
+6:16 Forty seconds of the same junction
+6:56 Three decisions
+7:22 What this model still ignores
+7:55 Next: pedestrians have no lobby
+
+Episode 2 removed the sleep. Episode 4 puts pedestrians into the formula and checks whether the vehicle tail survives it.
+
+Code for the series: https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
+
+#java #trafficlights #simulation #algorithms #optimisation #javainterview

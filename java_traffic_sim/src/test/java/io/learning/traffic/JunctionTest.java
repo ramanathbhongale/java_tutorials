@@ -136,4 +136,38 @@ class JunctionTest {
         simulator.run(600);
         assertTrue(simulator.metrics().pedestriansServed() > 10);
     }
+
+    @Test
+    @DisplayName("a reading cannot claim more waiting than the total")
+    void readingIsConsistent() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Reading(Phase.NS_STRAIGHT, 9, 4, 0, 0));
+        Reading reading = new Reading(Phase.NS_STRAIGHT, 3, 10, 2, 12.5);
+        assertEquals(7, reading.waitingElsewhere());
+        assertTrue(reading.walkersStranded());
+    }
+
+    @Test
+    @DisplayName("adaptive green follows the share of the queue, within bounds")
+    void adaptiveFollowsDemand() {
+        AdaptivePolicy policy = new AdaptivePolicy();
+        Reading quiet = new Reading(Phase.NS_STRAIGHT, 2, 20, 0, 0);
+        Reading busy = new Reading(Phase.NS_STRAIGHT, 16, 20, 0, 0);
+        assertTrue(policy.greenFor(busy) > policy.greenFor(quiet));
+        assertEquals(4, policy.greenFor(quiet), 1e-9, "lower bound");
+        assertEquals(18, policy.greenFor(busy), 1e-9, "upper bound");
+        assertEquals(6, policy.greenFor(new Reading(Phase.SCATTER, 0, 20, 8, 0)));
+    }
+
+    @Test
+    @DisplayName("the detector refactor did not move behaviour")
+    void digestUnchangedByRefactor() {
+        Simulator adaptive = new Simulator(42, new AdaptivePolicy());
+        Simulator fixed = new Simulator(42, new FixedPolicy());
+        adaptive.run(1800);
+        fixed.run(1800);
+        assertEquals(0xe62d03d91ea22c7cL, adaptive.digest(),
+                "adaptive run changed: did the policy decisions move?");
+        assertEquals(0x3b8d272321dff343L, fixed.digest());
+    }
 }

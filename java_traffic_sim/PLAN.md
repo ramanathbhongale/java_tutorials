@@ -85,6 +85,19 @@ Still missing: thumbnail with face, description, and any upload decision.
 Built. episode02/out/episode02.mp4, 8:27, 15 segments, 1312 words.
 Measured: 1800 simulated seconds in 0.21 s, same digest as the sleeping run.
 
+## Episode 3 deliverable
+
+- Script: a detector is a count, a validated Reading, the demand split, the
+  measured gain, and the walkers the formula ignores.
+- Cards: old signature, Reading, validation, the seam in enterPhase, the
+  four-line split, the 1800 s table, the digest pin.
+- Demo clip: 40 s split screen, fixed left, adaptive right, same seed.
+- Takeaway: give the policy one immutable reading, and pin behaviour with a
+  digest so an interface refactor is proven, not trusted.
+
+Built. episode03/out/episode03.mp4, 8:17, 16 segments, 1385 words.
+Measured: p95 50.1 to 47.2 s, worst 93.2 to 77.8 s, walkers 49.8 to 206.8 s.
+
 ## Deliberate simplifications
 
 - `ponytail:` the adaptive policy reads the queue at phase start, not during the

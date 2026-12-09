@@ -41,6 +41,7 @@ the clip runs at real time.
 | `Phase` | safe movement sets, validated at construction |
 | `Signal` | holds the active phase |
 | `Simulator` | arrivals, discharge, gaps, metrics, replay digest |
+| `Reading` | one validated detector sample |
 | `Clock`, `VirtualClock`, `RealClock` | who owns simulated time |
 | `Policy`, `FixedPolicy`, `AdaptivePolicy` | green-time decision |
 | `Metrics` | wait samples, average, p95, max |
@@ -49,9 +50,10 @@ the clip runs at real time.
 
 ## Status
 
-Engine, tests and renderer are complete, with two clocks and a replay digest.
-Episode 1 is published as `tjTgck-UfmA`; episode 2 is built:
-`episode02/out/episode02.mp4`, 8:27, 15 segments, real-paced 60 s clip.
+Engine, tests and renderer are complete, with two clocks, a replay digest and
+detector readings. Episode 1 is published as `tjTgck-UfmA`, episode 2 as
+`QDgzsFus_38`, and episode 3 is built:
+`episode03/out/episode03.mp4`, 8:17, 16 segments, 40 s split-screen clip.
 
 See `PLAN.md` for the six-episode outline and the measured fixed-versus-adaptive
 comparison, and the per-episode READMEs for the build order.

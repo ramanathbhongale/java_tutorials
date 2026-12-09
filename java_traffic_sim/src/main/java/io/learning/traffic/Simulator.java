@@ -130,7 +130,9 @@ public final class Simulator {
     private void enterPhase(Phase phase) {
         signal.activate(phase, now);
         gap = false;
-        phaseEndsAt = now + policy.greenFor(phase, waitingIn(phase), totalWaiting());
+        Reading reading = new Reading(phase, waitingIn(phase), totalWaiting(),
+                pedestriansWaiting(), now);
+        phaseEndsAt = now + policy.greenFor(reading);
     }
 
     private void arrive() {

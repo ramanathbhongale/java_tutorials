@@ -22,12 +22,12 @@ public record AdaptivePolicy(double totalGreen, double minGreen, double maxGreen
     }
 
     @Override
-    public double greenFor(Phase phase, int waitingHere, int waitingTotal) {
-        if (phase == Phase.SCATTER) {
+    public double greenFor(Reading reading) {
+        if (reading.phase() == Phase.SCATTER) {
             return FixedPolicy.SCATTER_GREEN;
         }
-        int total = Math.max(waitingTotal, 1);
-        double share = totalGreen * (double) waitingHere / total;
+        int total = Math.max(reading.waitingTotal(), 1);
+        double share = totalGreen * (double) reading.waitingHere() / total;
         return Math.max(minGreen, Math.min(maxGreen, share));
     }
 }

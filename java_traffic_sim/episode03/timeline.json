@@ -1,0 +1,183 @@
+{
+ "total": 497.792,
+ "items": [
+  {
+   "kind": "card",
+   "image": "cards/001_title.png",
+   "clip": null,
+   "start": 0.0,
+   "duration": 21.974
+  },
+  {
+   "kind": "card",
+   "image": "cards/002_bullets.png",
+   "clip": null,
+   "start": 21.974,
+   "duration": 29.076
+  },
+  {
+   "kind": "card",
+   "image": "cards/003_code.png",
+   "clip": null,
+   "start": 51.05,
+   "duration": 28.98
+  },
+  {
+   "kind": "card",
+   "image": "cards/004_code.png",
+   "clip": null,
+   "start": 80.03,
+   "duration": 31.836
+  },
+  {
+   "kind": "card",
+   "image": "cards/005_bullets.png",
+   "clip": null,
+   "start": 111.866,
+   "duration": 27.732
+  },
+  {
+   "kind": "card",
+   "image": "cards/006_code.png",
+   "clip": null,
+   "start": 139.598,
+   "duration": 29.628
+  },
+  {
+   "kind": "card",
+   "image": "cards/007_code.png",
+   "clip": null,
+   "start": 169.226,
+   "duration": 30.732
+  },
+  {
+   "kind": "card",
+   "image": "cards/008_code.png",
+   "clip": null,
+   "start": 199.958,
+   "duration": 33.828
+  },
+  {
+   "kind": "card",
+   "image": "cards/009_table.png",
+   "clip": null,
+   "start": 233.786,
+   "duration": 36.444
+  },
+  {
+   "kind": "card",
+   "image": "cards/010_bullets.png",
+   "clip": null,
+   "start": 270.23,
+   "duration": 33.996
+  },
+  {
+   "kind": "card",
+   "image": "cards/011_bullets.png",
+   "clip": null,
+   "start": 304.226,
+   "duration": 38.364
+  },
+  {
+   "kind": "card",
+   "image": "cards/012_code.png",
+   "clip": null,
+   "start": 342.59,
+   "duration": 34.044
+  },
+  {
+   "kind": "clip",
+   "image": "cards/013_clip.png",
+   "clip": "C:\\Users\\raman\\hermes_workspace\\video\\java_traffic_sim\\episode03\\..\\out\\traffic_split.mp4",
+   "start": 376.634,
+   "duration": 40
+  },
+  {
+   "kind": "card",
+   "image": "cards/014_table.png",
+   "clip": null,
+   "start": 416.634,
+   "duration": 25.716
+  },
+  {
+   "kind": "card",
+   "image": "cards/015_bullets.png",
+   "clip": null,
+   "start": 442.35,
+   "duration": 32.94
+  },
+  {
+   "kind": "card",
+   "image": "cards/016_outro.png",
+   "clip": null,
+   "start": 475.29,
+   "duration": 22.502
+  }
+ ],
+ "events": [
+  {
+   "file": "s01.mp3",
+   "at": 0.35
+  },
+  {
+   "file": "s02.mp3",
+   "at": 22.324
+  },
+  {
+   "file": "s03.mp3",
+   "at": 51.4
+  },
+  {
+   "file": "s04.mp3",
+   "at": 80.38
+  },
+  {
+   "file": "s05.mp3",
+   "at": 112.216
+  },
+  {
+   "file": "s06.mp3",
+   "at": 139.948
+  },
+  {
+   "file": "s07.mp3",
+   "at": 169.576
+  },
+  {
+   "file": "s08.mp3",
+   "at": 200.308
+  },
+  {
+   "file": "s09.mp3",
+   "at": 234.136
+  },
+  {
+   "file": "s10.mp3",
+   "at": 270.58
+  },
+  {
+   "file": "s11.mp3",
+   "at": 304.576
+  },
+  {
+   "file": "s12.mp3",
+   "at": 342.94
+  },
+  {
+   "file": "s13.mp3",
+   "at": 377.634
+  },
+  {
+   "file": "s14.mp3",
+   "at": 416.984
+  },
+  {
+   "file": "s15.mp3",
+   "at": 442.7
+  },
+  {
+   "file": "s16.mp3",
+   "at": 475.64
+  }
+ ]
+}
