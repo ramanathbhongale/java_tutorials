@@ -1,0 +1,115 @@
+package io.learning.traffic;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Set;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+class JunctionTest {
+
+    @Test
+    @DisplayName("every phase in the cycle is internally safe")
+    void phasesAreSafe() {
+        for (Phase phase : Phase.CYCLE) {
+            assertTrue(Phase.safe(phase.movements()), phase.id());
+        }
+    }
+
+    @Test
+    @DisplayName("conflict rules match right-hand traffic")
+    void conflicts() {
+        assertTrue(Movement.conflict(Movement.N_THROUGH, Movement.E_THROUGH));
+        assertFalse(Movement.conflict(Movement.N_THROUGH, Movement.S_THROUGH));
+        assertTrue(Movement.conflict(Movement.N_LEFT, Movement.S_THROUGH),
+                "a left turn crosses the opposing through");
+        assertFalse(Movement.conflict(Movement.N_LEFT, Movement.S_LEFT),
+                "opposing left turns pass each other");
+        assertFalse(Movement.conflict(Movement.N_THROUGH, Movement.N_LEFT),
+                "same approach, different lanes");
+        assertFalse(Movement.conflict(Movement.N_RIGHT, Movement.S_THROUGH),
+                "a right turn does not cross the opposing through");
+        assertTrue(Movement.conflict(Movement.N_RIGHT, Movement.E_THROUGH),
+                "a right turn merges into the perpendicular road");
+        assertTrue(Movement.conflict(Movement.N_RIGHT, Movement.S_LEFT),
+                "a left turn sweeps across a right turn");
+    }
+
+    @Test
+    @DisplayName("twelve movements, three per approach and direction")
+    void twelveMovements() {
+        assertEquals(12, Movement.values().length);
+        for (Movement movement : Movement.values()) {
+            assertTrue(movement.approach() == 'N' || movement.approach() == 'S'
+                    || movement.approach() == 'E' || movement.approach() == 'W');
+        }
+    }
+
+    @Test
+    @DisplayName("an unsafe phase is rejected at construction")
+    void unsafePhaseRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new Phase(
+                "broken", Set.of(Movement.N_THROUGH, Movement.E_THROUGH)));
+    }
+
+    @Test
+    @DisplayName("the active phase is always safe during a long run")
+    void activePhaseStaysSafe() {
+        Simulator simulator = new Simulator(9, new AdaptivePolicy());
+        for (int i = 0; i < 1200; i++) {
+            simulator.step();
+            assertTrue(Phase.safe(simulator.phase().movements()),
+                    simulator.phase().id());
+        }
+    }
+
+    @Test
+    @DisplayName("same seed replays the same simulation")
+    void deterministic() {
+        Simulator first = new Simulator(7, new AdaptivePolicy());
+        Simulator second = new Simulator(7, new AdaptivePolicy());
+        first.run(120);
+        second.run(120);
+        assertEquals(first.metrics().vehiclesServed(),
+                second.metrics().vehiclesServed());
+        assertEquals(first.metrics().averageVehicleWait(),
+                second.metrics().averageVehicleWait(), 1e-9);
+    }
+
+    @Test
+    @DisplayName("queues never go negative and cars keep moving")
+    void queuesNeverNegative() {
+        Simulator simulator = new Simulator(3, new FixedPolicy());
+        int seenOnRoad = 0;
+        for (int i = 0; i < 600; i++) {
+            simulator.step();
+            seenOnRoad += simulator.onRoad().size();
+            for (Movement movement : Movement.values()) {
+                assertTrue(simulator.waiting(movement) >= 0, movement.name());
+            }
+        }
+        assertTrue(seenOnRoad > 0, "no vehicle ever left the stop line");
+    }
+
+    @Test
+    @DisplayName("no movement waits forever under adaptive control")
+    void noStarvation() {
+        Simulator simulator = new Simulator(11, new AdaptivePolicy());
+        simulator.run(600);
+        assertTrue(simulator.metrics().maxVehicleWait() < 300,
+                "max wait " + simulator.metrics().maxVehicleWait());
+        assertTrue(simulator.metrics().vehiclesServed() > 100);
+    }
+
+    @Test
+    @DisplayName("a pedestrian phase clears the walkers")
+    void pedestriansCleared() {
+        Simulator simulator = new Simulator(5, new FixedPolicy());
+        simulator.run(600);
+        assertTrue(simulator.metrics().pedestriansServed() > 10);
+    }
+}

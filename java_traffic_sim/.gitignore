@@ -1,0 +1,7 @@
+﻿target/
+out/
+episode01/audio/
+episode01/cards/
+episode01/out/
+episode01/still.png
+*.wav

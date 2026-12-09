@@ -23,6 +23,7 @@
         <module>virtual-thread-practices</module>
         <module>threadlocal-leak</module>
         <module>scoped-values</module>
+        <module>java_traffic_sim</module>
     </modules>
 
     <properties>

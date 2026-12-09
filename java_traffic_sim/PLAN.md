@@ -1,0 +1,88 @@
+# Traffic lights series: plan
+
+Six episodes, 8-10 minutes each, then one 30-minute "AI in traffic lights,
+advantages and disadvantages" set cut from episodes 4-6 for the interview
+playlist.
+
+Audience: Java developers, advanced. Concurrency, scheduling and measurement,
+not beginner syntax.
+
+Visuals: headless frames from the engine, assembled with ffmpeg. No GUI, no
+screen capture. The animation is data, so it can be re-rendered when a number
+changes.
+
+## Model
+
+Four-way junction, right-hand traffic, twelve movements: straight, left and
+right from each of N, E, S, W. Three lanes per approach, each movement in its
+own lane, so through and right traffic never queue in the same place.
+
+Pedestrians cross at four zebra crossings, in a phase where every vehicle light
+is red.
+
+Five phases: NS straight and right, NS left, EW straight and right, EW left,
+pedestrian crossing. Two seconds of all-red between phases.
+
+Safety invariant: a phase is a set of movements that do not conflict, checked
+at construction, so no lamp can go green against another.
+
+The renderer is a top-down road view: asphalt, lane arrows, stop lines, zebra
+crossings, signal lamps, queued cars, moving cars and walkers, one PNG per
+0.05 s tick.
+
+## Episode outline
+
+| # | Title | Code focus | Measured |
+|---|---|---|---|
+| 1 | Model the junction: twelve movements, five phases | enums, records, invariants, first test | none yet |
+| 2 | Virtual time beats sleeping threads | event loop, deterministic clock, seeded replay | identical rerun |
+| 3 | Sensors: split the green by demand | strategy pattern, policy interface | avg and p95 wait |
+| 4 | Pedestrians have no lobby: starvation by demand share | fairness, minimum green, walk requests | pedestrian wait |
+| 5 | A corridor of three junctions | coordination, offsets | throughput, platoon survival |
+| 6 | Fixed, adaptive and learned timing | measurement, Q-learning | wait, p95, worst case |
+
+## Finding to build episodes 3, 4 and 6 on
+
+Two 1800-second runs, seed 42, same demand:
+
+| Policy | Served | Avg wait | p95 wait | Max wait | Pedestrian avg |
+|---|---|---|---|---|---|
+| Fixed | 1446 | 21.5 s | 50.1 s | 93.2 s | 49.8 s |
+| Adaptive | 1444 | 21.7 s | 47.2 s | 77.8 s | 206.8 s |
+
+Adaptive cuts vehicle p95 by six percent and the worst wait by sixteen
+percent, and multiplies pedestrian wait by four. The adaptive policy divides
+green time by vehicle demand, and walkers are not in that demand. That is the
+whole argument of the series: a policy optimises what it measures. It is the
+material for episode 4 and for the 30-minute pros and cons set, with numbers
+from our own engine.
+
+## Production pipeline
+
+1. `mvn -q test` and `java -cp target/classes io.learning.traffic.Main <policy> -s <seconds>`
+2. frames land in `out/frames-<policy>/fNNNNN.png`, one per 0.5 s tick.
+3. `ffmpeg -framerate 2 -i out/frames-<policy>/f%05d.png -c:v libx264 -pix_fmt yuv420p out/clip.mp4`
+   gives real-time playback.
+4. Episode video: existing slide and TTS pipeline, with these clips as inserts.
+
+## Episode 1 deliverable
+
+- Script: why a junction is a state machine, not a drawing.
+- Cards: the eight movements, the conflict table, the five phases.
+- Demo clip: 60 s adaptive run, showing lanes, arrows, lamps, queues and walkers.
+- Takeaway: safety is an invariant you can test, not a picture you trust.
+
+Built. `episode01/out/episode01.mp4`, 7:49, 15 segments, 1236 words, 60 s clip.
+Still missing: thumbnail with face, description, and any upload decision.
+
+## Deliberate simplifications
+
+- `ponytail:` the adaptive policy reads the queue at phase start, not during the
+  green. Upgrade path: read detectors each tick in episode 3.
+- `ponytail:` pedestrians only cross in the scatter phase, no per-crosswalk
+  walk signal. Upgrade path: episode 4 adds per-crosswalk requests and a
+  fairness bound.
+- `ponytail:` the renderer is a dashboard, not a road map. Upgrade path: a
+  geometric map once the numbers are settled.
+- `ponytail:` arrivals are Poisson with fixed rates, no peak-hour profile.
+  Upgrade path: a demand profile per episode when comparing policies.

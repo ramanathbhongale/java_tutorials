@@ -1,0 +1,32 @@
+Build a traffic light simulator in plain Java: twelve movements, five phases, a conflict rule you can test, a virtual clock, and a top-down road view drawn from the engine itself.
+
+Part 1 of 6. Java 21, no frameworks, no runtime dependencies, nine JUnit tests.
+
+In this episode:
+- a four-way junction with three lanes per approach: left, straight, right
+- painted lane arrows, stop lines, zebra crossings and signal lamps
+- an all-red clearance gap between phases
+- fixed and adaptive green time on the same demand
+- the safety invariant checked at construction
+
+Chapters
+0:00 A traffic light is a state machine
+0:14 The hard part is not the drawing
+0:49 Twelve movements, not four
+1:16 Where the traffic comes from
+1:56 The conflict table
+2:31 One unsafe phase is impossible
+2:57 Five phases and an all red gap
+3:36 The policy decides the green
+4:16 One tick is one method call
+4:53 What the tests prove
+5:28 The invariant, as a test
+5:58 Run it
+7:00 Six small classes
+7:24 What this model ignores
+8:00 Next: the clock
+
+The whole project is plain Java, so you can run it with one command.
+Episode 2 adds the clock and shows why a virtual clock beats sleeps.
+
+#java #trafficlights #simulation #concurrency #statemachine #javainterview

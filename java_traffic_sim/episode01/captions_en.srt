@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:14,726
+Episode one. A traffic light is not a picture. It is a state machine with a safety rule, a clock, and a number you can measure. Today we model one in Java, and every claim we make runs as a test.
+
+2
+00:00:14,726 --> 00:00:49,970
+Most traffic light examples on the internet are drawing loops. They animate three circles and stop there. That teaches you nothing about the hard part. The hard part is three promises. Two conflicting movements must never be green at the same time. No movement may wait forever. And the average wait must be something you can measure. Say those three promises out loud, and the drawing turns into a data structure, the animation turns into a clock, and the design turns into something a test can prove. Everything in this episode serves those three promises.
+
+3
+00:00:49,970 --> 00:01:16,718
+Start with what actually moves. A four way junction has four approaches, and each approach can go straight through, turn left or turn right. That is twelve movements, not four. We use right hand traffic, so a left turn crosses the traffic coming the other way, and a right turn merges into the perpendicular road. Each movement knows its axis and its turn. That is all the data the safety rule needs.
+
+4
+00:01:16,718 --> 00:01:56,450
+A junction with no traffic is a diagram with extra steps, so we need demand. Vehicles arrive as a Poisson process: the gap between arrivals is drawn from an exponential distribution, seeded by a single number. Through movements get six cars a minute per approach, left turns two, right turns four, pedestrians six. Discharge is the other half of the model. A car needs one point eight seconds of headway to clear the line, a left turn two point four, a right turn one point six. Demand on one side, service on the other. Everything we measure later is just the distance between those two numbers.
+
+5
+00:01:56,450 --> 00:02:31,886
+Now the rule itself, in three lines of code. Movements on different axes always conflict, because a green on one road stops the other. On the same axis, two left turns pass each other, so they are allowed together. A left turn conflicts with the opposing through and right traffic, which it crosses. And a right turn is treated as conflicting with the perpendicular road, because it merges into it. That last one is deliberately conservative. A real junction could let a right turn slip through on red, but a rule that depends on the gap is not a rule you can test.
+
+6
+00:02:31,886 --> 00:02:57,074
+A phase is a set of movements that are green together. We make the set validate itself in the constructor. If any two movements in the set conflict, construction throws. That single check does a lot of work. An unsafe phase cannot exist in memory, so it cannot be activated by accident, and no later code needs to re-check it. One enforcement point, and the invariant holds everywhere.
+
+7
+00:02:57,074 --> 00:03:36,302
+The cycle has five phases, in this order: north south straight and right, north south left, east west straight and right, east west left, then pedestrians. Between any two phases we insert two seconds where every vehicle light is red. That gap is the clearance interval. A car that entered on amber needs time to leave the junction before the next phase turns green. Skip the gap, and the conflict rule is true on paper and false in the street. The pedestrian phase is the one phase with no vehicle movements at all, so walkers cross all four zebra crossings while every car waits.
+
+8
+00:03:36,302 --> 00:04:16,466
+Green time is a policy, not a constant. When a phase starts, we ask the policy one question: given what is waiting, how long should this green last? The fixed policy answers ten seconds for a straight phase, five for a left turn, six for pedestrians. The adaptive policy splits a pool of green time by each phase's share of the waiting traffic, bounded by a minimum and a maximum so no phase is skipped and none hogs the junction. Because the decision sits behind an interface, we can swap the policy without touching the signal, and compare two policies on the same traffic with the same random seed.
+
+9
+00:04:16,466 --> 00:04:53,750
+Here is the part I want you to notice. The simulation has no threads and no sleep. Time is a double, and one tick is one method call that advances the clock by half a second. Arrivals, discharge and phase changes all happen inside that call. A ten minute run finishes while you blink. And because the clock is a number instead of a wall, the same seed produces the same traffic, the same waits and the same frames, every single time. That is what makes the next episodes possible. Change one policy, rerun, and every difference came from the change.
+
+10
+00:04:53,750 --> 00:05:28,202
+So what do we actually assert? That every phase in the cycle is internally safe. That an unsafe set cannot even be constructed. That the active phase stays safe over twelve hundred ticks, which catches a switching bug, not just a bad constant. That twelve movements exist, one trio per approach. That the same seed replays the same run. And that in ten simulated minutes no movement waits forever. Nine tests in total, and they run in under a second. That speed matters more than the count. Fast tests get run.
+
+11
+00:05:28,202 --> 00:05:58,190
+Look at how the safety promise becomes a test. We build a simulator with a seed, step it twelve hundred times, and after every single tick assert that the phase in force is a safe set. That is stronger than checking the five constants once. A constant can be right while the switching code is wrong. Checking the live phase after each tick catches the moment the state machine hands over, which is exactly where real junctions fail. If you write one test for this project, write this one.
+
+12
+00:05:58,190 --> 00:07:00,190
+Let me show you the run. The junction is drawn from above: three lanes on every approach, and a painted arrow in each lane so you can see whether it turns left, goes straight or turns right. The lamp at the head of each lane turns green when that movement has the right of way, and the cars queue behind the zebra crossing, not on it. Watch the order. Straight, then left, then the other road, then walkers on all four crossings. Watch the all red gap between phases: every lamp goes red for two seconds. The line at the bottom tracks the average wait. That number is the ground truth for every claim we make in this series.
+
+13
+00:07:00,190 --> 00:07:24,994
+The model is six small classes. Movement knows the geometry. Phase validates the safety rule. Signal holds the active phase. Policy decides the green time. Simulator advances the clock. Metrics records every wait, so we can talk about percentiles instead of feelings. Six classes, no dependencies, and eight tests. That is episode one.
+
+14
+00:07:24,994 --> 00:08:00,238
+One honest slide before we close, because every simulation is a set of choices. Amber is folded into the all red clearance interval; we do not model it as its own state. Pedestrians share one phase, so there is no separate walk signal per crossing. Demand is flat, with no morning peak, and cars keep a constant speed inside the junction, so they never slow down for each other. Each of those is a real limitation and each is a future episode. Naming them now is what keeps the model honest: we know exactly which questions it can answer.
+
+15
+00:08:00,238 --> 00:08:15,732
+Next episode, the clock. Why a virtual clock beats sleeping threads, and how the event loop gives you a simulation you can replay frame by frame. If this style of learning works for you, subscribe, and I will see you in episode two.
