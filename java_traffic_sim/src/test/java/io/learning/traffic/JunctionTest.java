@@ -213,6 +213,37 @@ class JunctionTest {
     }
 
     @Test
+    @DisplayName("a table trained on vehicles beats fixed timing, on demand it never saw")
+    void learnedTableBeatsFixed() {
+        TablePolicy learned = Trainer.train(new long[]{17, 23, 29}, 0.55, 600, 0.1);
+        Simulator sim = new Simulator(Clock.virtual(), 42L, learned,
+                java.util.Set.of(), 0.55);
+        sim.run(600);
+        Simulator fixed = new Simulator(Clock.virtual(), 42L, new FixedPolicy(),
+                java.util.Set.of(), 0.55);
+        fixed.run(600);
+        assertTrue(learned.table().size() < 30,
+                "unvisited states must not be stored: " + learned.table().size());
+        assertTrue(sim.metrics().averageVehicleWait()
+                        < fixed.metrics().averageVehicleWait(),
+                "learned " + sim.metrics().averageVehicleWait()
+                        + " fixed " + fixed.metrics().averageVehicleWait());
+    }
+
+    @Test
+    @DisplayName("a state the table never saw falls back, and we can count it")
+    void unseenStateFallsBack() {
+        TablePolicy learned = Trainer.train(new long[]{17, 23, 29}, 0.55, 600, 0.1);
+        Simulator sim = new Simulator(Clock.virtual(), 42L, learned,
+                java.util.Set.of(), 1.65);
+        sim.run(600);
+        assertTrue(learned.unseenShare() > 0,
+                "shifted demand should reach states training never visited");
+        assertEquals(learned.fallback(), learned.greenFor(
+                new Reading(Phase.NS_STRAIGHT, 999, 999, 0, 0)), 1e-9);
+    }
+
+    @Test
     @DisplayName("the detector refactor did not move behaviour")
     void digestUnchangedByRefactor() {
         Simulator adaptive = new Simulator(42, new AdaptivePolicy());

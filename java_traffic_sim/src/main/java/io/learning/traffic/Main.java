@@ -3,7 +3,11 @@ package io.learning.traffic;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 
 /**
@@ -23,6 +27,10 @@ public final class Main {
                 : "adaptive";
         if (which.equals("corridor")) {
             corridor(args);
+            return;
+        }
+        if (which.equals("learn")) {
+            learn(args);
             return;
         }
         Policy policy = switch (which) {
@@ -163,5 +171,96 @@ public final class Main {
                 corridor.cleanFirst(), 100 * corridor.survival(),
                 corridor.averageStops(), m.averageVehicleWait(),
                 m.p95VehicleWait(), m.maxVehicleWait());
+    }
+
+    /** Train a table, then run it on the demand it learned and on a demand it did not. */
+    private static void learn(String[] args) {
+        double seconds = 1800;
+        double trainSeconds = 900;
+        double trainDemand = 0.55;
+        double shift = 1.5;
+        long seed = 17;
+        long evalSeed = 42;
+        for (int i = 1; i < args.length - 1; i++) {
+            String value = args[i + 1];
+            switch (args[i]) {
+                case "-s" -> seconds = Double.parseDouble(value);
+                case "--train-seconds" -> trainSeconds = Double.parseDouble(value);
+                case "--train-demand" -> trainDemand = Double.parseDouble(value);
+                case "--shift" -> shift = Double.parseDouble(value);
+                case "--seed" -> seed = Long.parseLong(value);
+                case "--eval-seed" -> evalSeed = Long.parseLong(value);
+                default -> {
+                }
+            }
+        }
+
+        long started = System.nanoTime();
+        long[] trainSeeds = {seed, seed + 6, seed + 12};
+        Map<Double, TablePolicy> learned = new LinkedHashMap<>();
+        for (double weight : new double[]{0.1, 1.0}) {
+            learned.put(weight, Trainer.train(trainSeeds, trainDemand,
+                    trainSeconds, weight));
+        }
+        double trainWall = (System.nanoTime() - started) / 1e9;
+        System.out.printf(Locale.ROOT, """
+                trained     %.0f s each, demand %.2f, seeds %d/%d/%d, wall %.1f s
+                """, trainSeconds, trainDemand, seed, seed + 6, seed + 12,
+                trainWall);
+        for (Map.Entry<Double, TablePolicy> entry : learned.entrySet()) {
+            System.out.printf(Locale.ROOT,
+                    "  table walker-weight %.1f: %d states, fallback %.0f s%n",
+                    entry.getKey(), entry.getValue().table().size(),
+                    entry.getValue().fallback());
+        }
+
+        for (double demand : new double[]{trainDemand, trainDemand * shift}) {
+            System.out.printf(Locale.ROOT, "%neval demand %.2f, seed %d%n",
+                    demand, evalSeed);
+            System.out.printf(Locale.ROOT, "  %-10s %6s %6s %6s %8s%n",
+                    "policy", "avg", "p95", "peds", "unseen");
+            List<Policy> policies = new ArrayList<>(List.of(new FixedPolicy(),
+                    new AdaptivePolicy(), new FairPolicy()));
+            policies.addAll(learned.values());
+            for (Policy policy : policies) {
+                if (policy instanceof TablePolicy table) {
+                    table.resetCounters();
+                }
+                Simulator sim = new Simulator(Clock.virtual(), evalSeed, policy,
+                        java.util.Set.of(), demand);
+                sim.run(seconds);
+                Metrics m = sim.metrics();
+                String unseen = policy instanceof TablePolicy table
+                        ? String.format(Locale.ROOT, "%5.1f%%",
+                        100 * table.unseenShare())
+                        : "-";
+                String label = policy.name();
+                for (Map.Entry<Double, TablePolicy> entry : learned.entrySet()) {
+                    if (entry.getValue() == policy) {
+                        label = String.format(Locale.ROOT, "learned %.1f",
+                                entry.getKey());
+                    }
+                }
+                System.out.printf(Locale.ROOT,
+                        "  %-10s %6.1f %6.1f %6.1f %8s%n",
+                        label, m.averageVehicleWait(), m.p95VehicleWait(),
+                        m.averagePedestrianWait(), unseen);
+            }
+        }
+
+        TablePolicy first = learned.values().iterator().next();
+        System.out.println();
+        for (Phase phase : Phase.CYCLE) {
+            StringBuilder row = new StringBuilder(
+                    String.format(Locale.ROOT, "  %-12s", phase.id()));
+            for (int bucket = 0; bucket < TablePolicy.buckets(); bucket++) {
+                Double seconds2 = first.table().get(
+                        new TablePolicy.Key(phase, bucket));
+                row.append(String.format(Locale.ROOT, " %5s",
+                        seconds2 == null ? "-" : String.format(Locale.ROOT,
+                                "%.0f", seconds2)));
+            }
+            System.out.println(row);
+        }
     }
 }

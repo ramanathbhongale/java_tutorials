@@ -128,6 +128,21 @@ Measured, five seeds: fixed timing at offset 20 s carries 100% of the platoon
 with 0.94 stops per vehicle and 8.4 s arterial average, against 0% survival and
 25.5 s at offset 0. Adaptive never exceeds 15.3% survival at any offset.
 
+## Episode 6 deliverable
+
+- Script: replace the formula with a table, train it on three seeds, then run it
+  on demand it never saw. The failure is coverage, not correctness.
+- Cards: the lookup runtime, the pruning rule, the table, the two-demand chart,
+  the reward-weight flip, the unseen-state counts, the production checklist.
+- Takeaway: a learned table is a lookup with no interpolation; the reward weight
+  is the policy, and coverage is an alert.
+
+Built. episode06/out/episode06.mp4, 7:56, 14 segments, 1300 words.
+Trained on seeds 17/23/29 at demand 0.55, evaluated seed 42 at 0.55 and 1.65.
+Vehicle-weighted table: 20.1 s vehicles, 34.8 s walkers at home, 19.1 and 52.4
+at 3x demand, 1.5% unseen. Walker-weighted table: 24.5 and 20.1 at home, 28.3
+and 21.0 at 3x, worst p95 85 s, 3.5% unseen.
+
 ## Deliberate simplifications
 
 - `ponytail:` the policy reads the reading once, at phase start, not during the

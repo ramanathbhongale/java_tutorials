@@ -1,0 +1,161 @@
+{
+ "total": 475.18,
+ "items": [
+  {
+   "kind": "card",
+   "image": "cards/001_title.png",
+   "clip": null,
+   "start": 0.0,
+   "duration": 29.126
+  },
+  {
+   "kind": "card",
+   "image": "cards/002_bullets.png",
+   "clip": null,
+   "start": 29.126,
+   "duration": 31.956
+  },
+  {
+   "kind": "card",
+   "image": "cards/003_bullets.png",
+   "clip": null,
+   "start": 61.082,
+   "duration": 28.548
+  },
+  {
+   "kind": "card",
+   "image": "cards/004_code.png",
+   "clip": null,
+   "start": 89.63,
+   "duration": 28.404
+  },
+  {
+   "kind": "card",
+   "image": "cards/005_bullets.png",
+   "clip": null,
+   "start": 118.034,
+   "duration": 31.836
+  },
+  {
+   "kind": "card",
+   "image": "cards/006_bullets.png",
+   "clip": null,
+   "start": 149.87,
+   "duration": 27.612
+  },
+  {
+   "kind": "card",
+   "image": "cards/007_code.png",
+   "clip": null,
+   "start": 177.482,
+   "duration": 31.956
+  },
+  {
+   "kind": "card",
+   "image": "cards/008_chart.png",
+   "clip": null,
+   "start": 209.438,
+   "duration": 51.468
+  },
+  {
+   "kind": "card",
+   "image": "cards/009_bullets.png",
+   "clip": null,
+   "start": 260.906,
+   "duration": 36.012
+  },
+  {
+   "kind": "card",
+   "image": "cards/010_bullets.png",
+   "clip": null,
+   "start": 296.918,
+   "duration": 37.644
+  },
+  {
+   "kind": "card",
+   "image": "cards/011_code.png",
+   "clip": null,
+   "start": 334.562,
+   "duration": 35.844
+  },
+  {
+   "kind": "card",
+   "image": "cards/012_bullets.png",
+   "clip": null,
+   "start": 370.406,
+   "duration": 33.852
+  },
+  {
+   "kind": "card",
+   "image": "cards/013_bullets.png",
+   "clip": null,
+   "start": 404.258,
+   "duration": 37.452
+  },
+  {
+   "kind": "card",
+   "image": "cards/014_outro.png",
+   "clip": null,
+   "start": 441.71,
+   "duration": 33.47
+  }
+ ],
+ "events": [
+  {
+   "file": "s01.mp3",
+   "at": 0.35
+  },
+  {
+   "file": "s02.mp3",
+   "at": 29.476
+  },
+  {
+   "file": "s03.mp3",
+   "at": 61.432
+  },
+  {
+   "file": "s04.mp3",
+   "at": 89.98
+  },
+  {
+   "file": "s05.mp3",
+   "at": 118.384
+  },
+  {
+   "file": "s06.mp3",
+   "at": 150.22
+  },
+  {
+   "file": "s07.mp3",
+   "at": 177.832
+  },
+  {
+   "file": "s08.mp3",
+   "at": 209.788
+  },
+  {
+   "file": "s09.mp3",
+   "at": 261.256
+  },
+  {
+   "file": "s10.mp3",
+   "at": 297.268
+  },
+  {
+   "file": "s11.mp3",
+   "at": 334.912
+  },
+  {
+   "file": "s12.mp3",
+   "at": 370.756
+  },
+  {
+   "file": "s13.mp3",
+   "at": 404.608
+  },
+  {
+   "file": "s14.mp3",
+   "at": 442.06
+  }
+ ]
+}

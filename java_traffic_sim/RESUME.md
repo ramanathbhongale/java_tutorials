@@ -1,6 +1,6 @@
 # Resume: next session
 
-Saved 2026-12-10, Australia/Sydney.
+Saved 2026-12-10, Australia/Sydney. The traffic series is finished and scheduled.
 
 ## Scheduled on YouTube, private with publishAt (23:30 Sydney each day)
 
@@ -13,13 +13,9 @@ Saved 2026-12-10, Australia/Sydney.
 | 2026-12-15 | Traffic ep 3: Green by demand | `gakLdO1FwKM` |
 | 2026-12-16 | Traffic ep 4: Walkers count now | `vOZ6IRxeDRk` |
 | 2026-12-17 | Traffic ep 5: Fair, and still stopped | `boWiEwLSbws` |
+| 2026-12-18 | Traffic ep 6: Confidently wrong | `m7Gmklv9Ia8` |
 
 All have thumbnails, chaptered descriptions and English captions.
-
-Episodes 3 and 4 were re-uploaded: `render.py` used to let the concat demuxer
-hold each card group's last image for one extra duration, so the clip drifted
-about 35 s late. `render.py` now passes `-t` with the exact card total. The old
-ids `x7ocDEifO20` and `gQ7oe3Dwn40` are deleted.
 
 ## Shorts
 
@@ -28,24 +24,25 @@ ids `x7ocDEifO20` and `gQ7oe3Dwn40` are deleted.
 ## Code
 
 https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
-18 tests pass. Corridor of three junctions, offset as a constructor argument,
-survival metric with a 2 s floor.
+20 tests pass. Junction, clock, reading, fair policy, corridor, learned table.
 
-## Next task: episode 6, a policy that learns
+## Next task: the 30-minute interview set (ROADMAP row 8)
 
-Fixed timing wins the corridor, adaptive wins the single junction, neither
-learns. Episode 6:
+Build from episodes 4-6, not from the whole series:
 
-1. Replace `Policy` with a tabular Q-learning controller over
-   (phase, queue bucket) states.
-2. Train offline on one demand stream, evaluate on another, and report both.
-3. Show the failure mode that matters: what the table does when it meets a
-   state it has never seen, and why "greedy on an unseen state" is a safety
-   question, not a tuning question.
-4. Keep the corridor and single-junction baselines; do not carry episode 5
-   survival numbers into the learned-policy claims.
+1. Open with the fairness trade from episode 4: the same policy that is
+   defensible locally starves walkers when the metric omits them.
+2. Middle: coordination from episode 5. Offset as a constructor argument, the
+   plateau and the cliff, why adaptive cannot hold a wave.
+3. Close with episode 6: the learned table, coverage, and the unseen-state
+   fallback. End on "correctness is a property of the code, adequacy is a
+   property of the objective".
+4. Format is the interview set: 30 minutes, question and answer voices, one
+   chart per segment, no clip. Reuse `make_audio.py` with two voices the way the
+   quiz sets do.
 
 ## Parked
 
-- 30-minute set from episodes 4-6 for the interview playlist (ROADMAP row 8).
 - Traffic pros and cons 30-minute set.
+- A corridor with spillback or a second offset direction, if the series ever
+  gets an advanced follow-up. That needs a queue model between junctions first.

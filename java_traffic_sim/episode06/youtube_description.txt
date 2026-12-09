@@ -1,0 +1,24 @@
+The last episode of the series replaces the formula with a table: phase plus queue bucket, green seconds from a short list, trained on three seeds and evaluated on demand it never saw. On the demand it learned, the table beats fair timing on vehicles (20.1 s to 21.5 s) and matches it on walkers. At 3x demand the walker-weighted table's worst wait climbs from 60 s to 85 s, and 1.5-3.5% of decisions fall through to a fallback nobody chose.\n
+Part 6 of 6. Java 21, no frameworks, twenty JUnit tests.\n
+In this episode:\n- a policy that is a hash lookup, a fallback and two counters\n- training as policy iteration over a 30-cell table, pruned to 15\n- the throughput floor that stops a table gaming the average\n- why the reward weight decides the trade, not the algorithm\n- coverage as an operational metric, and unseen states as a safety case\n- what a production version would have to monitor and roll back\n
+Chapters
+0:00 Confidently wrong
+0:29 What five episodes taught us
+1:01 What a learned policy looks like here
+1:29 The policy is a lookup and a counter
+1:58 How the table got filled
+2:29 Only the cells we actually visited
+2:57 The table, trained on vehicles
+3:29 Better on vehicles, and brittle
+4:20 The reward is the policy
+4:56 The cells that were never trained
+5:34 Two tests, and one of them is about absence
+6:10 What we are not claiming
+6:44 What a production version needs
+7:21 End of the series
+
+The series: episode 1 state machine, 2 virtual time, 3 detector reading, 4 fair split, 5 corridor offset, 6 learned table.
+
+Code for the series: https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
+
+#java #machinelearning #trafficlights #simulation #algorithms #javainterview

@@ -19,6 +19,7 @@ java -cp target/classes io.learning.traffic.Main fixed -s 60
 java -cp target/classes io.learning.traffic.Main fair -s 60
 java -cp target/classes io.learning.traffic.Main fair -s 1800 --walker-weight 2 --seed 7
 java -cp target/classes io.learning.traffic.Main corridor --offset 20 -s 1800
+java -cp target/classes io.learning.traffic.Main learn --shift 3.0
 ```
 
 - `-s <seconds>` sets the simulated length, default 60.

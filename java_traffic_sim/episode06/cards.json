@@ -1,0 +1,58 @@
+[
+ {
+  "kind": "title",
+  "image": "cards/001_title.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/002_bullets.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/003_bullets.png"
+ },
+ {
+  "kind": "code",
+  "image": "cards/004_code.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/005_bullets.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/006_bullets.png"
+ },
+ {
+  "kind": "code",
+  "image": "cards/007_code.png"
+ },
+ {
+  "kind": "chart",
+  "image": "cards/008_chart.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/009_bullets.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/010_bullets.png"
+ },
+ {
+  "kind": "code",
+  "image": "cards/011_code.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/012_bullets.png"
+ },
+ {
+  "kind": "bullets",
+  "image": "cards/013_bullets.png"
+ },
+ {
+  "kind": "outro",
+  "image": "cards/014_outro.png"
+ }
+]
