@@ -29,4 +29,6 @@ Chapters
 The whole project is plain Java, so you can run it with one command.
 Episode 2 adds the clock and shows why a virtual clock beats sleeps.
 
+Code: https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
+
 #java #trafficlights #simulation #concurrency #statemachine #javainterview

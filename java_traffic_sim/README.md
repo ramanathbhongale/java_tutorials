@@ -20,7 +20,8 @@ java -cp target/classes io.learning.traffic.Main fixed -s 60
 
 - `-s <seconds>` sets the simulated length, default 60.
 - `noframes` skips PNG output, for metric comparisons only.
-- Frames land in `out/frames-<policy>/fNNNNN.png`, one per 0.5 s tick.
+- `real` uses the wall-clock pace instead of running flat out.
+- Frames land in `out/frames-<policy>/fNNNNN.png`, one per 0.05 s tick.
 
 ## Encode a clip
 
@@ -36,19 +37,21 @@ the clip runs at real time.
 
 | File | Role |
 |---|---|
-| `Movement` | eight turning movements, conflict rule |
+| `Movement` | twelve turning movements, conflict rule |
 | `Phase` | safe movement sets, validated at construction |
 | `Signal` | holds the active phase |
-| `Simulator` | virtual clock, arrivals, discharge, gaps, metrics |
+| `Simulator` | arrivals, discharge, gaps, metrics, replay digest |
+| `Clock`, `VirtualClock`, `RealClock` | who owns simulated time |
 | `Policy`, `FixedPolicy`, `AdaptivePolicy` | green-time decision |
 | `Metrics` | wait samples, average, p95, max |
-| `FrameDumper` | headless PNG dashboard |
+| `RoadView` | headless PNG road view |
 | `Main` | scenario runner |
 
 ## Status
 
-Engine, tests and renderer are complete. Episode 1 is built:
-`episode01/out/episode01.mp4`, 7:49, 15 segments, 60 s engine clip.
+Engine, tests and renderer are complete, with two clocks and a replay digest.
+Episode 1 is published as `tjTgck-UfmA`; episode 2 is built:
+`episode02/out/episode02.mp4`, 8:27, 15 segments, real-paced 60 s clip.
 
 See `PLAN.md` for the six-episode outline and the measured fixed-versus-adaptive
-comparison, and `episode01/README.md` for the episode build order.
+comparison, and the per-episode READMEs for the build order.

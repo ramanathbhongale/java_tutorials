@@ -43,6 +43,7 @@ public final class Simulator {
 
     private final Random random;
     private final Policy policy;
+    private final Clock clock;
     private final Signal signal = new Signal();
     private final Metrics metrics = new Metrics();
 
@@ -60,11 +61,17 @@ public final class Simulator {
     private long nextPedestrianId = 1;
 
     private double now;
+    private long digest = 0x9E3779B97F4A7C15L;
     private double phaseEndsAt;
     private boolean gap;
     private int cycleIndex;
 
     public Simulator(long seed, Policy policy) {
+        this(Clock.virtual(), seed, policy);
+    }
+
+    public Simulator(Clock clock, long seed, Policy policy) {
+        this.clock = clock;
         this.random = new Random(seed);
         this.policy = policy;
         for (Movement movement : Movement.values()) {
@@ -76,7 +83,8 @@ public final class Simulator {
     }
 
     public void step() {
-        now += TICK;
+        clock.advance(TICK);
+        now = clock.now();
         arrive();
         releaseVehicles();
         releasePedestrians();
@@ -90,6 +98,26 @@ public final class Simulator {
             }
         }
         prune();
+        digest = mix(digest, now);
+        digest = mix(digest, Phase.CYCLE.indexOf(phase()));
+        digest = mix(digest, metrics.vehiclesServed());
+        digest = mix(digest, totalWaiting());
+        digest = mix(digest, pedestriansWaiting());
+    }
+
+    /** Order sensitive hash of the run so far: same seed, same digest. */
+    public long digest() {
+        return digest;
+    }
+
+    private static long mix(long hash, double value) {
+        return mix(hash, Double.doubleToLongBits(value));
+    }
+
+    private static long mix(long hash, long value) {
+        long h = hash ^ value;
+        h *= 0x100000001B3L;
+        return h ^ (h >>> 29);
     }
 
     public void run(double seconds) {
@@ -221,6 +249,10 @@ public final class Simulator {
 
     public String policyName() {
         return policy.name();
+    }
+
+    public String clockName() {
+        return clock.name();
     }
 
     public Metrics metrics() {

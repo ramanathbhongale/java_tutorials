@@ -7,17 +7,20 @@ import java.util.Arrays;
 import java.util.Locale;
 
 /**
- * Runs one scenario, dumps a frame every tick and prints the metrics.
+ * Runs one scenario, optionally dumps a frame every tick and prints the metrics.
  *
- *   java ... Main fixed        frames in out/frames-fixed
+ *   java ... Main fixed                    frames in out/frames-fixed
  *   java ... Main adaptive -s 1800 noframes
+ *   java ... Main adaptive -s 60 --clock real
  */
 public final class Main {
 
     private static final double SECONDS = 60;
 
     public static void main(String[] args) throws IOException {
-        String which = args.length > 0 ? args[0].toLowerCase(Locale.ROOT) : "adaptive";
+        String which = args.length > 0 && !args[0].startsWith("-")
+                ? args[0].toLowerCase(Locale.ROOT)
+                : "adaptive";
         Policy policy = which.startsWith("fixed")
                 ? new FixedPolicy()
                 : new AdaptivePolicy();
@@ -29,8 +32,11 @@ public final class Main {
             }
         }
         boolean withFrames = !Arrays.asList(args).contains("noframes");
+        Clock clock = Arrays.asList(args).contains("real")
+                ? Clock.real()
+                : Clock.virtual();
 
-        Simulator simulator = new Simulator(42, policy);
+        Simulator simulator = new Simulator(clock, 42, policy);
         RoadView view = new RoadView();
 
         Path frames = Path.of("out", "frames-" + policy.name());
@@ -38,6 +44,7 @@ public final class Main {
             Files.createDirectories(frames);
         }
 
+        long wallStart = System.nanoTime();
         int frame = 0;
         for (double end = seconds; simulator.now() < end; ) {
             simulator.step();
@@ -47,30 +54,36 @@ public final class Main {
                         String.format(Locale.ROOT, "f%05d.png", frame)));
             }
         }
+        double wallSeconds = (System.nanoTime() - wallStart) / 1e9;
 
         Metrics m = simulator.metrics();
         System.out.printf(Locale.ROOT, """
                 policy      %s
+                clock       %s
                 simulated   %.0f s
+                wall        %.2f s (%.0fx real time)
                 frames      %d
                 served      %d vehicles, %d pedestrians
                 avg wait    %.1f s
                 p95 wait    %.1f s
                 max wait    %.1f s
                 peds avg    %.1f s
+                digest      %016x
                 """,
-                policy.name(), seconds, frame,
+                policy.name(), clock.name(), seconds, wallSeconds,
+                wallSeconds > 0 ? seconds / wallSeconds : 0, frame,
                 m.vehiclesServed(), m.pedestriansServed(),
                 m.averageVehicleWait(), m.p95VehicleWait(),
-                m.maxVehicleWait(), m.averagePedestrianWait());
+                m.maxVehicleWait(), m.averagePedestrianWait(),
+                simulator.digest());
 
         if (withFrames) {
             Files.writeString(frames.resolve("metrics.txt"),
                     String.format(Locale.ROOT,
-                            "policy=%s served=%d avg=%.2f p95=%.2f max=%.2f%n",
+                            "policy=%s served=%d avg=%.2f p95=%.2f max=%.2f digest=%016x%n",
                             policy.name(), m.vehiclesServed(),
                             m.averageVehicleWait(), m.p95VehicleWait(),
-                            m.maxVehicleWait()));
+                            m.maxVehicleWait(), simulator.digest()));
         }
     }
 }

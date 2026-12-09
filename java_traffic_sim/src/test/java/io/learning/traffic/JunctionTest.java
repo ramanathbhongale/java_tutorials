@@ -2,6 +2,7 @@ package io.learning.traffic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -68,7 +69,7 @@ class JunctionTest {
     }
 
     @Test
-    @DisplayName("same seed replays the same simulation")
+    @DisplayName("same seed replays the same simulation, digest for digest")
     void deterministic() {
         Simulator first = new Simulator(7, new AdaptivePolicy());
         Simulator second = new Simulator(7, new AdaptivePolicy());
@@ -78,6 +79,29 @@ class JunctionTest {
                 second.metrics().vehiclesServed());
         assertEquals(first.metrics().averageVehicleWait(),
                 second.metrics().averageVehicleWait(), 1e-9);
+        assertEquals(first.digest(), second.digest(),
+                "the whole run must replay, not just the totals");
+    }
+
+    @Test
+    @DisplayName("a real clock changes the pace, not the result")
+    void realClockMatchesVirtual() {
+        Simulator paced = new Simulator(Clock.real(), 5, new FixedPolicy());
+        Simulator fast = new Simulator(Clock.virtual(), 5, new FixedPolicy());
+        paced.run(1);
+        fast.run(1);
+        assertEquals(fast.digest(), paced.digest());
+        assertEquals(1.0, paced.now(), 1e-9);
+    }
+
+    @Test
+    @DisplayName("a different seed breaks the replay")
+    void digestDiffersBySeed() {
+        Simulator one = new Simulator(1, new AdaptivePolicy());
+        Simulator two = new Simulator(2, new AdaptivePolicy());
+        one.run(60);
+        two.run(60);
+        assertNotEquals(one.digest(), two.digest());
     }
 
     @Test

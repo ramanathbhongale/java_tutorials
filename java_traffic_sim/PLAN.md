@@ -35,7 +35,7 @@ crossings, signal lamps, queued cars, moving cars and walkers, one PNG per
 | # | Title | Code focus | Measured |
 |---|---|---|---|
 | 1 | Model the junction: twelve movements, five phases | enums, records, invariants, first test | none yet |
-| 2 | Virtual time beats sleeping threads | event loop, deterministic clock, seeded replay | identical rerun |
+| 2 | Virtual time beats sleeping threads | clock interface, pacing, replay digest | same digest on both clocks |
 | 3 | Sensors: split the green by demand | strategy pattern, policy interface | avg and p95 wait |
 | 4 | Pedestrians have no lobby: starvation by demand share | fairness, minimum green, walk requests | pedestrian wait |
 | 5 | A corridor of three junctions | coordination, offsets | throughput, platoon survival |
@@ -74,6 +74,16 @@ from our own engine.
 
 Built. `episode01/out/episode01.mp4`, 7:49, 15 segments, 1236 words, 60 s clip.
 Still missing: thumbnail with face, description, and any upload decision.
+
+## Episode 2 deliverable
+
+- Script: why a sleep inside the loop costs 30 minutes, determinism and replay.
+- Cards: the Clock interface, both clocks, the tick, the digest, the run matrix.
+- Demo clip: 60 s recorded with --clock real, so playback is one times speed.
+- Takeaway: time is an input behind an interface, and replay is proven by a digest.
+
+Built. episode02/out/episode02.mp4, 8:27, 15 segments, 1312 words.
+Measured: 1800 simulated seconds in 0.21 s, same digest as the sleeping run.
 
 ## Deliberate simplifications
 

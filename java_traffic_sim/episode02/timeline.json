@@ -1,0 +1,172 @@
+{
+ "total": 507.964,
+ "items": [
+  {
+   "kind": "card",
+   "image": "cards/001_title.png",
+   "clip": null,
+   "start": 0.0,
+   "duration": 24.326
+  },
+  {
+   "kind": "card",
+   "image": "cards/002_bullets.png",
+   "clip": null,
+   "start": 24.326,
+   "duration": 40.092
+  },
+  {
+   "kind": "card",
+   "image": "cards/003_code.png",
+   "clip": null,
+   "start": 64.418,
+   "duration": 31.404
+  },
+  {
+   "kind": "card",
+   "image": "cards/004_code.png",
+   "clip": null,
+   "start": 95.822,
+   "duration": 34.5
+  },
+  {
+   "kind": "card",
+   "image": "cards/005_code.png",
+   "clip": null,
+   "start": 130.322,
+   "duration": 33.996
+  },
+  {
+   "kind": "card",
+   "image": "cards/006_code.png",
+   "clip": null,
+   "start": 164.318,
+   "duration": 30.252
+  },
+  {
+   "kind": "card",
+   "image": "cards/007_code.png",
+   "clip": null,
+   "start": 194.57,
+   "duration": 36.18
+  },
+  {
+   "kind": "card",
+   "image": "cards/008_bullets.png",
+   "clip": null,
+   "start": 230.75,
+   "duration": 35.844
+  },
+  {
+   "kind": "card",
+   "image": "cards/009_table.png",
+   "clip": null,
+   "start": 266.594,
+   "duration": 39.948
+  },
+  {
+   "kind": "card",
+   "image": "cards/010_code.png",
+   "clip": null,
+   "start": 306.542,
+   "duration": 31.452
+  },
+  {
+   "kind": "card",
+   "image": "cards/011_bullets.png",
+   "clip": null,
+   "start": 337.994,
+   "duration": 32.22
+  },
+  {
+   "kind": "clip",
+   "image": "cards/012_clip.png",
+   "clip": "C:\\Users\\raman\\hermes_workspace\\video\\java_traffic_sim\\episode02\\..\\out\\traffic_real.mp4",
+   "start": 370.214,
+   "duration": 60
+  },
+  {
+   "kind": "card",
+   "image": "cards/013_table.png",
+   "clip": null,
+   "start": 430.214,
+   "duration": 29.22
+  },
+  {
+   "kind": "card",
+   "image": "cards/014_bullets.png",
+   "clip": null,
+   "start": 459.434,
+   "duration": 29.412
+  },
+  {
+   "kind": "card",
+   "image": "cards/015_outro.png",
+   "clip": null,
+   "start": 488.846,
+   "duration": 19.118
+  }
+ ],
+ "events": [
+  {
+   "file": "s01.mp3",
+   "at": 0.35
+  },
+  {
+   "file": "s02.mp3",
+   "at": 24.676
+  },
+  {
+   "file": "s03.mp3",
+   "at": 64.768
+  },
+  {
+   "file": "s04.mp3",
+   "at": 96.172
+  },
+  {
+   "file": "s05.mp3",
+   "at": 130.672
+  },
+  {
+   "file": "s06.mp3",
+   "at": 164.668
+  },
+  {
+   "file": "s07.mp3",
+   "at": 194.92
+  },
+  {
+   "file": "s08.mp3",
+   "at": 231.1
+  },
+  {
+   "file": "s09.mp3",
+   "at": 266.944
+  },
+  {
+   "file": "s10.mp3",
+   "at": 306.892
+  },
+  {
+   "file": "s11.mp3",
+   "at": 338.344
+  },
+  {
+   "file": "s12.mp3",
+   "at": 371.214
+  },
+  {
+   "file": "s13.mp3",
+   "at": 430.564
+  },
+  {
+   "file": "s14.mp3",
+   "at": 459.784
+  },
+  {
+   "file": "s15.mp3",
+   "at": 489.196
+  }
+ ]
+}
