@@ -100,8 +100,8 @@ Measured: p95 50.1 to 47.2 s, worst 93.2 to 77.8 s, walkers 49.8 to 206.8 s.
 
 ## Deliberate simplifications
 
-- `ponytail:` the adaptive policy reads the queue at phase start, not during the
-  green. Upgrade path: read detectors each tick in episode 3.
+- `ponytail:` the policy reads the reading once, at phase start, not during the
+  green. Upgrade path: sample each tick and extend while cars keep arriving.
 - `ponytail:` pedestrians only cross in the scatter phase, no per-crosswalk
   walk signal. Upgrade path: episode 4 adds per-crosswalk requests and a
   fairness bound.
