@@ -1,6 +1,6 @@
 # Resume: next session
 
-Saved 2026-12-10 09:50 Australia/Sydney.
+Saved 2026-12-10, Australia/Sydney.
 
 ## Scheduled on YouTube, private with publishAt (23:30 Sydney each day)
 
@@ -10,10 +10,16 @@ Saved 2026-12-10 09:50 Australia/Sydney.
 | 2026-12-12 | 80 GitHub Copilot questions (GH-300) | `grKEdC7FnvI` |
 | 2026-12-13 | Traffic ep 1: A state machine | `tjTgck-UfmA` |
 | 2026-12-14 | Traffic ep 2: Virtual time | `QDgzsFus_38` |
-| 2026-12-15 | Traffic ep 3: Green by demand | `x7ocDEifO20` |
-| 2026-12-16 | Traffic ep 4: Walkers count now | `gQ7oe3Dwn40` |
+| 2026-12-15 | Traffic ep 3: Green by demand | `gakLdO1FwKM` |
+| 2026-12-16 | Traffic ep 4: Walkers count now | `vOZ6IRxeDRk` |
+| 2026-12-17 | Traffic ep 5: Fair, and still stopped | `boWiEwLSbws` |
 
-All six have thumbnails, chaptered descriptions and English captions.
+All have thumbnails, chaptered descriptions and English captions.
+
+Episodes 3 and 4 were re-uploaded: `render.py` used to let the concat demuxer
+hold each card group's last image for one extra duration, so the clip drifted
+about 35 s late. `render.py` now passes `-t` with the exact card total. The old
+ids `x7ocDEifO20` and `gQ7oe3Dwn40` are deleted.
 
 ## Shorts
 
@@ -22,24 +28,24 @@ All six have thumbnails, chaptered descriptions and English captions.
 ## Code
 
 https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
-Latest commit `8b84f4d`, working tree clean, 16 tests pass.
+18 tests pass. Corridor of three junctions, offset as a constructor argument,
+survival metric with a 2 s floor.
 
-## Next task: episode 5, a corridor of three junctions
+## Next task: episode 6, a policy that learns
 
-The engine is still one junction. Episode 5 needs:
+Fixed timing wins the corridor, adaptive wins the single junction, neither
+learns. Episode 6:
 
-1. A `Corridor` of three junctions with a fixed distance between stop lines.
-2. Vehicles that travel from one junction to the next, so a platoon exists.
-3. Offset as a constructor parameter: the second and third controllers start
-   their cycles shifted by a number of seconds.
-4. A measurement that shows platoon survival: count vehicles that pass all
-   three junctions without stopping, against the offset.
-
-Use the existing summary numbers as the baseline for a single junction and keep
-the episode 4 claims out of the new numbers, they do not transfer.
+1. Replace `Policy` with a tabular Q-learning controller over
+   (phase, queue bucket) states.
+2. Train offline on one demand stream, evaluate on another, and report both.
+3. Show the failure mode that matters: what the table does when it meets a
+   state it has never seen, and why "greedy on an unseen state" is a safety
+   question, not a tuning question.
+4. Keep the corridor and single-junction baselines; do not carry episode 5
+   survival numbers into the learned-policy claims.
 
 ## Parked
 
-- Episode 6: fixed vs adaptive vs learned timing (Q-learning), 30-minute set
-  from episodes 4-6 for the interview playlist (ROADMAP row 8).
+- 30-minute set from episodes 4-6 for the interview playlist (ROADMAP row 8).
 - Traffic pros and cons 30-minute set.

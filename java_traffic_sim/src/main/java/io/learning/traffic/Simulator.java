@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Deterministic junction simulation on a virtual clock.
@@ -33,8 +34,9 @@ public final class Simulator {
     public record Pedestrian(long id, double arrivedAt) {
     }
 
-    /** A vehicle that has left the stop line and is crossing the junction. */
-    public record OnRoad(Movement movement, double releasedAt) {
+    /** A vehicle that has left the stop line, with what it waited. */
+    public record OnRoad(long id, Movement movement, double releasedAt,
+                         double waited) {
     }
 
     /** A pedestrian on a crosswalk. Four crossings, walked in both directions. */
@@ -53,6 +55,9 @@ public final class Simulator {
     private final Deque<Pedestrian> pedestrians = new ArrayDeque<>();
 
     private final List<OnRoad> onRoad = new ArrayList<>();
+    private final List<OnRoad> departed = new ArrayList<>();
+    private final Set<Movement> suppressed;
+    private final double demand;
     private final List<Walker> walkers = new ArrayList<>();
 
     private double pedestrianNextArrival;
@@ -70,15 +75,33 @@ public final class Simulator {
         this(Clock.virtual(), seed, policy);
     }
 
+    public Simulator(long seed, Policy policy, Set<Movement> suppressed,
+                     double demand) {
+        this(Clock.virtual(), seed, policy, suppressed, demand);
+    }
+
     public Simulator(Clock clock, long seed, Policy policy) {
+        this(clock, seed, policy, Set.of());
+    }
+
+    public Simulator(Clock clock, long seed, Policy policy,
+                     Set<Movement> suppressed) {
+        this(clock, seed, policy, suppressed, 1.0);
+    }
+
+    public Simulator(Clock clock, long seed, Policy policy,
+                     Set<Movement> suppressed, double demand) {
         this.clock = clock;
         this.random = new Random(seed);
         this.policy = policy;
+        this.suppressed = suppressed;
+        this.demand = demand;
         for (Movement movement : Movement.values()) {
             queues.put(movement, new ArrayDeque<>());
-            nextArrival[movement.ordinal()] = exponential(arrivalRate(movement));
+            nextArrival[movement.ordinal()] =
+                    clock.now() + exponential(arrivalRate(movement) * demand);
         }
-        pedestrianNextArrival = exponential(PEDESTRIAN_RATE);
+        pedestrianNextArrival = clock.now() + exponential(PEDESTRIAN_RATE * demand);
         enterPhase(Phase.CYCLE.get(0));
     }
 
@@ -137,6 +160,9 @@ public final class Simulator {
 
     private void arrive() {
         for (Movement movement : Movement.values()) {
+            if (suppressed.contains(movement)) {
+                continue;
+            }
             int index = movement.ordinal();
             while (now >= nextArrival[index]) {
                 queues.get(movement).add(
@@ -161,8 +187,11 @@ public final class Simulator {
                 continue;
             }
             Vehicle vehicle = queue.poll();
-            metrics.vehicleServed(now - vehicle.arrivedAt());
-            onRoad.add(new OnRoad(movement, now));
+            double waited = now - vehicle.arrivedAt();
+            metrics.vehicleServed(waited);
+            OnRoad left = new OnRoad(vehicle.id(), movement, now, waited);
+            onRoad.add(left);
+            departed.add(left);
             nextRelease[index] = now + headway(movement);
         }
     }
@@ -223,6 +252,16 @@ public final class Simulator {
 
     public List<OnRoad> onRoad() {
         return onRoad;
+    }
+
+    /** Vehicles released since the last drain, for a corridor to collect. */
+    public List<OnRoad> departures() {
+        return departed;
+    }
+
+    /** Queue a vehicle that arrived from upstream, waiting until it is served. */
+    public void enqueue(Movement movement, long id, double arrivedAt) {
+        queues.get(movement).add(new Vehicle(id, movement, arrivedAt));
     }
 
     public List<Walker> walkers() {

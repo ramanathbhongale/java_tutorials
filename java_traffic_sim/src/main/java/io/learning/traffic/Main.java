@@ -21,6 +21,10 @@ public final class Main {
         String which = args.length > 0 && !args[0].startsWith("-")
                 ? args[0].toLowerCase(Locale.ROOT)
                 : "adaptive";
+        if (which.equals("corridor")) {
+            corridor(args);
+            return;
+        }
         Policy policy = switch (which) {
             case "fixed", "fixedpolicy" -> new FixedPolicy();
             case "fair", "fairpolicy" -> new FairPolicy();
@@ -114,5 +118,50 @@ public final class Main {
                             m.averageVehicleWait(), m.p95VehicleWait(),
                             m.maxVehicleWait(), simulator.digest()));
         }
+    }
+
+    /** Three junctions, one offset, one platoon survival number. */
+    private static void corridor(String[] args) {
+        String which = "fixed";
+        double seconds = 1800;
+        double offset = 0;
+        double travel = Corridor.TRAVEL;
+        long seed = 42;
+        for (int i = 1; i < args.length - 1; i++) {
+            String value = args[i + 1];
+            switch (args[i]) {
+                case "-s" -> seconds = Double.parseDouble(value);
+                case "--offset" -> offset = Double.parseDouble(value);
+                case "--travel" -> travel = Double.parseDouble(value);
+                case "--seed" -> seed = Long.parseLong(value);
+                case "--policy" -> which = value.toLowerCase(Locale.ROOT);
+                default -> {
+                }
+            }
+        }
+        Policy policy = switch (which) {
+            case "adaptive" -> new AdaptivePolicy();
+            case "fair" -> new FairPolicy();
+            default -> new FixedPolicy();
+        };
+
+        Corridor corridor = new Corridor(seed, policy, offset, travel);
+        corridor.run(seconds);
+        Metrics m = corridor.arterial();
+        System.out.printf(Locale.ROOT, """
+                corridor    offset %.0f s, travel %.0f s
+                policy      %s
+                simulated   %.0f s
+                complete    %d through vehicles
+                clean       %d whole trip (%d left junction one)
+                survival    %.1f%% of the platoon
+                stops       %.2f per vehicle
+                arterial avg %.1f s, p95 %.1f s, max %.1f s
+                """,
+                offset, travel, policy.name(), seconds,
+                corridor.completePasses(), corridor.cleanPasses(),
+                corridor.cleanFirst(), 100 * corridor.survival(),
+                corridor.averageStops(), m.averageVehicleWait(),
+                m.p95VehicleWait(), m.maxVehicleWait());
     }
 }

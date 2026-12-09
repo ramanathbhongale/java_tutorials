@@ -1,0 +1,21 @@
+Three fair junctions can still make an unfair corridor. This episode builds a three-junction corridor, sweeps the offset between the lights, and finds a cliff: fixed timing at offset 20 s carries 100% of the platoon with no stop after junction one, arterial average wait 25.5 s to 8.4 s, while adaptive control never gets above 15.3%.\n\nPart 5 of 6. Java 21, no frameworks, eighteen JUnit tests.\n\nIn this episode:\n- why a single junction cannot show a coordination bug\n- a corridor as three clocks started at different times\n- platoon survival: never waited more than 2 s after junction one\n- the offset sweep: a plateau at 15-20 s, a cliff on both sides\n- why adaptive control cannot hold a green wave\n- the tail that the wave does not fix, and the limits we are not claiming\n\nChapters
+0:00 Fair, and still stopped
+0:31 What we built last time
+0:57 Why one junction cannot show the bug
+1:29 A corridor is three clocks
+2:00 The number that only exists in a corridor
+2:37 Twenty seconds is worth everything
+3:17 Five seeds, ten offsets
+3:54 Why adaptive cannot hold a wave
+4:32 One car, two offsets
+5:12 Pin the wave, not the numbers
+5:47 What the wave costs
+6:25 What we are not claiming
+7:06 What this model still ignores
+7:42 Next: the policy that learns
+
+Episode 4 made one junction fair. Episode 6 replaces the policy with a learned one and asks what happens when it is confidently wrong.
+
+Code for the series: https://github.com/ramanathbhongale/java_tutorials/tree/main/java_traffic_sim
+
+#java #trafficlights #simulation #distributedsystems #algorithms #javainterview

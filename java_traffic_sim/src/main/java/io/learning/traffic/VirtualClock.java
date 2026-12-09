@@ -5,6 +5,15 @@ public final class VirtualClock implements Clock {
 
     private double now;
 
+    public VirtualClock() {
+        this(0);
+    }
+
+    /** A clock that already holds a local time, used to offset a corridor. */
+    public VirtualClock(double start) {
+        this.now = start;
+    }
+
     @Override
     public double now() {
         return now;

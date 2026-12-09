@@ -21,6 +21,11 @@ public interface Clock {
         return new VirtualClock();
     }
 
+    /** A virtual clock that starts at this local time. */
+    static Clock virtual(double start) {
+        return new VirtualClock(start);
+    }
+
     static Clock real() {
         return new RealClock();
     }

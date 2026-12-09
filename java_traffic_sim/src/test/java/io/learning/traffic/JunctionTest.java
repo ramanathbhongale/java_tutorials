@@ -188,6 +188,31 @@ class JunctionTest {
     }
 
     @Test
+    @DisplayName("the corridor needs the offset, and the offset needs the travel time")
+    void corridorWave() {
+        Corridor flat = new Corridor(42, new FixedPolicy(), 0);
+        Corridor wave = new Corridor(42, new FixedPolicy(), 20);
+        flat.run(900);
+        wave.run(900);
+        assertEquals(0, flat.cleanPasses(), "offset 0 must not form a wave");
+        assertEquals(1.0, wave.survival(), 1e-9,
+                "offset = travel time must carry the platoon");
+        assertTrue(wave.averageStops() < flat.averageStops() - 1.5);
+    }
+
+    @Test
+    @DisplayName("adaptive control never finds the wave")
+    void adaptiveBreaksTheWave() {
+        double best = 0;
+        for (int offset = 0; offset <= 40; offset += 5) {
+            Corridor adaptive = new Corridor(42, new AdaptivePolicy(), offset);
+            adaptive.run(900);
+            best = Math.max(best, adaptive.survival());
+        }
+        assertTrue(best < 0.9, "adaptive best survival " + best);
+    }
+
+    @Test
     @DisplayName("the detector refactor did not move behaviour")
     void digestUnchangedByRefactor() {
         Simulator adaptive = new Simulator(42, new AdaptivePolicy());

@@ -113,6 +113,21 @@ Measured, seed 42: walkers 206.8 to 37.4 s, p95 47.2 to 48.1 s, throughput
 1444 to 1446. Five seeds: fair 1.0 gives p95 48.3 against adaptive 48.7 and
 walker wait 36.3 against 196.0.
 
+## Episode 5 deliverable
+
+- Script: three junctions, each locally fair, one corridor that is not. The
+  missing property is coordination, and it is worth about 17 s per vehicle.
+- Cards: three clocks, the survival metric, the offset sweep, the adaptive
+  failure, the tail that does not move, the limits.
+- Demo clip: 40 s two-panel animation, offset 0 against offset 20, one car.
+- Takeaway: a local optimum is only local to something; the offset is a
+  constructor argument, not a policy improvement.
+
+Built. episode05/out/episode05.mp4, 8:11, 14 segments, 1377 words.
+Measured, five seeds: fixed timing at offset 20 s carries 100% of the platoon
+with 0.94 stops per vehicle and 8.4 s arterial average, against 0% survival and
+25.5 s at offset 0. Adaptive never exceeds 15.3% survival at any offset.
+
 ## Deliberate simplifications
 
 - `ponytail:` the policy reads the reading once, at phase start, not during the

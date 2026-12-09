@@ -33,9 +33,13 @@ def card_part(images: list[tuple[Path, float]], index: int) -> Path:
     lines.append(f"file '{images[-1][0].as_posix()}'")
     listing.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    total = sum(duration for _, duration in images)
     target = PARTS / f"part{index:02d}.mp4"
+    # -t: the concat demuxer holds the repeated last image for one more full
+    # duration, which drifts every later card off its narration.
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
-         "-i", str(listing), "-vf", CARD_VF, *ENCODE, "-an", str(target)])
+         "-i", str(listing), "-t", f"{total:.3f}", "-vf", CARD_VF, *ENCODE,
+         "-an", str(target)])
     return target
 
 
