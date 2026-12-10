@@ -24,6 +24,7 @@
         <module>threadlocal-leak</module>
         <module>scoped-values</module>
         <module>java_traffic_sim</module>
+        <module>agentic-ai</module>
     </modules>
 
     <properties>
