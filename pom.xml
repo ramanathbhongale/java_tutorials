@@ -25,6 +25,7 @@
         <module>scoped-values</module>
         <module>java_traffic_sim</module>
         <module>agentic-ai</module>
+        <module>jvm-ai</module>
     </modules>
 
     <properties>
