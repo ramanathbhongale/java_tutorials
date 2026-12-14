@@ -38,4 +38,20 @@
             <version>42.7.5</version>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Episode 10 uses the incubating Vector API: same module flag as the command line. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <compilerArgs>
+                        <arg>--add-modules</arg>
+                        <arg>jdk.incubator.vector</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
