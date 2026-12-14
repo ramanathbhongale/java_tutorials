@@ -55,6 +55,20 @@ public final class Index {
         return best;
     }
 
+    /** The same index, now asked for a ranked list instead of one winner. */
+    public List<Hit> topK(double[] query, int k) {
+        if (query.length != dimensions) {
+            throw new IllegalArgumentException(
+                    "dimension mismatch: index is " + dimensions + ", query is " + query.length);
+        }
+        List<Hit> hits = new ArrayList<>();
+        for (int i = 0; i < vectors.size(); i++) {
+            hits.add(new Hit(ids.get(i), Vector.cosine(query, vectors.get(i))));
+        }
+        hits.sort((a, b) -> Double.compare(b.score(), a.score()));
+        return hits.subList(0, Math.min(k, hits.size()));
+    }
+
     public int size() {
         return ids.size();
     }
