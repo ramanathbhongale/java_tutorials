@@ -12,4 +12,24 @@
     <artifactId>jvm-ai</artifactId>
     <name>AI on the JVM</name>
     <description>Code that grows with the AI on the JVM series, one package per episode.</description>
+
+    <properties>
+        <!-- Pinned: both projects release monthly and the episode says which version it was built on. -->
+        <langchain4j.version>1.25.0</langchain4j.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
+    </properties>
+
+    <dependencies>
+        <!-- Episode 2 needs both, to show the same feature twice. Nothing else does. -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j</artifactId>
+            <version>${langchain4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+            <version>${spring-ai.version}</version>
+        </dependency>
+    </dependencies>
 </project>

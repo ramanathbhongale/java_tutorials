@@ -7,10 +7,16 @@ episode adds to the same codebase.
 Build one episode's self-check:
 
 ```
-mvn -q -pl jvm-ai compile
-java -ea -cp jvm-ai/target/classes io.learning.jvmai.ep01.Main
+mvn -q -pl jvm-ai compile dependency:copy-dependencies -DoutputDirectory=target/lib
+java -ea -cp "jvm-ai/target/classes;jvm-ai/target/lib/*" io.learning.jvmai.ep01.Main
+java -ea -cp "jvm-ai/target/classes;jvm-ai/target/lib/*" io.learning.jvmai.ep02.Main
 ```
 
-JDK 21. No runtime dependencies in the first block: the JDK's own
-`java.net.http` is enough to call a hosted model, and an episode adds a
-dependency only when it needs one, and says why on a slide.
+Episode 1 has no dependencies at all: `java -ea -cp jvm-ai/target/classes
+io.learning.jvmai.ep01.Main` is enough for it. Episode 2 pulls LangChain4j and
+Spring AI, pinned to the versions in the pom, which is the point of the episode.
+
+JDK 21. The first episode has no dependencies: the JDK's own `java.net.http`
+is enough to call a hosted model. Episode 2 adds LangChain4j and Spring AI to
+show the same tool-calling feature twice; each dependency is pinned and says
+why on a slide.
