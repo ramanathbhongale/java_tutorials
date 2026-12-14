@@ -34,9 +34,19 @@ public final class OllamaChat {
 
     public Result generate(String model, String prompt, int maxTokens)
             throws IOException, InterruptedException {
+        return generate(model, prompt, maxTokens, -1);
+    }
+
+    /**
+     * Same call, with the GPU split under control: 0 keeps every layer on the
+     * CPU, a negative value leaves the server's own default alone.
+     */
+    public Result generate(String model, String prompt, int maxTokens, int numGpu)
+            throws IOException, InterruptedException {
+        String options = "{\"num_predict\":" + maxTokens + ",\"temperature\":0"
+                + (numGpu >= 0 ? ",\"num_gpu\":" + numGpu : "") + "}";
         String body = "{\"model\":\"" + escape(model) + "\",\"prompt\":\"" + escape(prompt)
-                + "\",\"stream\":true,\"options\":{\"num_predict\":" + maxTokens
-                + ",\"temperature\":0}}";
+                + "\",\"stream\":true,\"options\":" + options + "}";
         HttpRequest request = HttpRequest.newBuilder(URI.create(base + "/api/generate"))
                 .timeout(Duration.ofMinutes(30))
                 .header("Content-Type", "application/json")
