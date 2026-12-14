@@ -31,5 +31,11 @@
             <artifactId>spring-ai-client-chat</artifactId>
             <version>${spring-ai.version}</version>
         </dependency>
+        <!-- Episode 7 talks to Postgres directly: pgvector is an extension, not a service. -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.5</version>
+        </dependency>
     </dependencies>
 </project>
