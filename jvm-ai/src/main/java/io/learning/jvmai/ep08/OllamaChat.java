@@ -19,8 +19,8 @@ import java.util.stream.Stream;
  */
 public final class OllamaChat {
 
-    public record Result(String model, long ttftMillis, int tokens, double tokensPerSecond,
-                         long wallMillis, String text) {
+    public record Result(String model, long ttftMillis, int tokens, int promptTokens,
+                         double tokensPerSecond, long wallMillis, String text) {
     }
 
     private final HttpClient http = HttpClient.newBuilder()
@@ -56,6 +56,7 @@ public final class OllamaChat {
         long start = System.nanoTime();
         long firstToken = -1;
         int tokens = 0;
+        int promptTokens = 0;
         long evalNanos = 0;
         StringBuilder text = new StringBuilder();
 
@@ -79,6 +80,7 @@ public final class OllamaChat {
                 }
                 if (line.contains("\"done\":true")) {
                     tokens = (int) Fields.number(line, "eval_count");
+                    promptTokens = (int) Fields.number(line, "prompt_eval_count");
                     evalNanos = Fields.number(line, "eval_duration");
                 }
             }
@@ -86,8 +88,8 @@ public final class OllamaChat {
         long end = System.nanoTime();
         double perSecond = evalNanos > 0 ? tokens / (evalNanos / 1e9) : 0;
         long ttft = firstToken < 0 ? -1 : (firstToken - start) / 1_000_000;
-        return new Result(model, ttft, tokens, perSecond, (end - start) / 1_000_000,
-                text.toString());
+        return new Result(model, ttft, tokens, promptTokens, perSecond,
+                (end - start) / 1_000_000, text.toString());
     }
 
     /** Model names the server has, one per line. Cheap check that it is up. */
